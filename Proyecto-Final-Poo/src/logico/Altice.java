@@ -333,6 +333,14 @@ public class Altice implements Serializable {
 			return false;
 		}
 		
+		for(Servicio aux : plan.getServicios())
+		{
+			if(aux == null || !aux.isEstado())
+			{
+				return false;
+			}
+		}
+		
 		String codigo = plan.getId();
 		
 		if(buscarPlan(codigo) != null)
@@ -413,9 +421,17 @@ public class Altice implements Serializable {
 	{
 		Servicio servicio = buscarServicio(id);
 		
-		if(servicio == null)
+		if(servicio == null || !servicio.isEstado())
 		{
 			return false;
+		}
+		
+		for(Plan aux : misPlanes)
+		{
+			if(aux.isEstado() && aux.getServicios().contains(servicio))
+			{
+				return false;
+			}
 		}
 		
 		servicio.setEstado(false);
@@ -440,7 +456,7 @@ public class Altice implements Serializable {
 			return false;
 		}
 		
-		if(plan == null || buscarPlan(plan.getId()) != plan)
+		if(plan == null || !plan.isEstado() ||  buscarPlan(plan.getId()) != plan)
 		{
 			return false;
 		}
@@ -661,6 +677,20 @@ public class Altice implements Serializable {
 		}
 		
 		return contrato;
+	}
+	
+	public boolean eliminarPlan(String id)
+	{
+		Plan plan = buscarPlan(id);
+		
+		if(plan == null || !plan.isEstado())
+		{
+			return false;
+		}
+		
+		plan.setEstado(false);
+		
+		return true;
 	}
 	
 	public boolean cancelarContrato(String id)

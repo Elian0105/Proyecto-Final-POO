@@ -7,6 +7,8 @@ import java.awt.Dimension;
 
 import javax.swing.JPanel;
 import javax.swing.JLabel;
+import javax.swing.JOptionPane;
+
 import java.awt.Font;
 import javax.swing.JSeparator;
 import javax.swing.SwingConstants;
@@ -29,6 +31,7 @@ import javax.swing.table.JTableHeader;
 
 import logico.Altice;
 import logico.Cliente;
+import logico.Comercial;
 import logico.Internet;
 import logico.Plan;
 import logico.Servicio;
@@ -254,6 +257,12 @@ public class PanelContratarPlan extends JPanel {
 		add(lblTotal);
 		
 		btnContratar = new JButton("Contratar");
+		btnContratar.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				
+				contratarPlanSeleccionado();
+			}
+		});
 		btnContratar.setBackground(Color.BLACK);
 		btnContratar.setForeground(Color.WHITE);
 		btnContratar.setFont(new Font("Arial", Font.BOLD, 15));
@@ -367,7 +376,7 @@ public class PanelContratarPlan extends JPanel {
 	            }
 	        }
 
-	        if(mostrarPlan)
+	        if(mostrarPlan && aux.isEstado())
 	        {
 	            if(aux.getId().toLowerCase().contains(busqueda) || aux.getNombre().toLowerCase().contains(busqueda))
 	            {
@@ -426,6 +435,53 @@ public class PanelContratarPlan extends JPanel {
 	    };
 
 	    encabezado.setDefaultRenderer(renderer);
+	}
+	
+	private void contratarPlanSeleccionado()
+	{
+		int fila = table.getSelectedRow();
+		
+		if(fila == -1 || clienteSeleccionado == null)
+		{
+			return;
+		}
+		
+		if(!(Altice.getLoginUser() instanceof Comercial))
+		{
+			return;
+		}
+		
+		String codigo = (String) table.getValueAt(fila, 0);
+		
+		Plan plan = Altice.getInstance().buscarPlan(codigo);
+		
+		if(plan == null || !plan.isEstado())
+		{
+			return;
+		}
+		
+		Comercial comercial = (Comercial) Altice.getLoginUser();
+		
+		int opcion = JOptionPane.showConfirmDialog(null, "Desea contratar el plan " + plan.getNombre() + " para" + clienteSeleccionado.getNombre() + "?", "Contratar plan", JOptionPane.YES_NO_OPTION);
+		
+		if(opcion == JOptionPane.YES_NO_OPTION)
+		{
+			boolean confirmacion = Altice.getInstance().contratarPlanes(clienteSeleccionado, plan, comercial);
+			
+			if(confirmacion)
+			{
+				JOptionPane.showMessageDialog(null, "Contrato registrado correctamente.");
+				
+				txtCedula.setText("");
+				table.clearSelection();
+				limpiarCliente();
+				actualizarPrecios();
+			}
+			else
+			{
+				JOptionPane.showMessageDialog(null, "No se pudo registrar el contrato.");
+			}
+		}
 	}
 	
 	private void actualizarPrecios()

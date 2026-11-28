@@ -12,6 +12,7 @@ public class Plan implements Serializable {
 	private String descripcion;
 	private float descuento;
 	private int duracionMeses;
+	private boolean estado;
 	private static final String prefijo = "PLA-";
 	
 	public Plan(String nombre, String descripcion, float descuento, int duracionMeses) {
@@ -21,13 +22,21 @@ public class Plan implements Serializable {
 		this.descripcion = descripcion;
 		this.descuento = descuento;
 		this.duracionMeses = duracionMeses;
+		this.estado = true;
 		this.servicios = new ArrayList<>();
 	}
 	
 	public ArrayList<Servicio> getServicios() {
 		return servicios;
 	}
-	
+	public boolean isEstado() {
+		return estado;
+	}
+
+	public void setEstado(boolean estado) {
+		this.estado = estado;
+	}
+
 	public String getId() {
 		return id;
 	}
@@ -60,7 +69,7 @@ public class Plan implements Serializable {
 	
 	public boolean agregarServicio(Servicio servicio)
 	{
-		if(servicio == null || servicio.getPrecio() < 0)
+		if(servicio == null || servicio.getPrecio() < 0 || !servicio.isEstado())
 		{
 			return false;
 		}

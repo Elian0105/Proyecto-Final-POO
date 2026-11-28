@@ -103,12 +103,6 @@ public class PanelMisContratos extends JPanel {
 		add(lblNewLabel_3);
 
 		cmbEstado = new JComboBox();
-		cmbEstado.addActionListener(new ActionListener() {
-			public void actionPerformed(ActionEvent e) {
-				
-				cargarContratos();
-			}
-		});
 		cmbEstado.setModel(new DefaultComboBoxModel(new String[] { "Todos", "Activo", "Inactivo" }));
 		cmbEstado.setSelectedIndex(0);
 		cmbEstado.setForeground(Color.BLACK);
@@ -117,6 +111,13 @@ public class PanelMisContratos extends JPanel {
 		cmbEstado.setBounds(450, 155, 220, 35);
 		cmbEstado.setFocusable(false);
 		add(cmbEstado);
+		
+		cmbEstado.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				
+				cargarContratos();
+			}
+		});
 
 		JScrollPane scrollPane = new JScrollPane();
 		scrollPane.setBounds(30, 215, 940, 365);

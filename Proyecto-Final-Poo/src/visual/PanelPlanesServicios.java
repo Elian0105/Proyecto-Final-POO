@@ -156,6 +156,7 @@ public class PanelPlanesServicios extends JPanel {
 		btnEliminar.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
 				marcarBoton(btnEliminar);
+				eliminarSeleccionado();
 			}
 		});
 		btnEliminar.setFont(new Font("Arial", Font.BOLD, 15));
@@ -256,6 +257,82 @@ public class PanelPlanesServicios extends JPanel {
 			btnPlanes.setForeground(Color.BLACK);
 		}
 	}
+	
+	private void eliminarSeleccionado()
+	{
+		if(scrollPlanes.isVisible())
+		{
+			eliminarPlanSeleccionado();
+		}
+		else
+		{
+			eliminarServicioSeleccionado();
+		}
+	}
+
+	private void eliminarServicioSeleccionado() {
+		
+		int fila = tableServicios.getSelectedRow();
+		
+		if(fila == -1)
+		{
+			JOptionPane.showMessageDialog(null, "Debe seleccionar un servicio.");
+			return;
+		}
+		
+		String codigo = (String) tablePlanes.getValueAt(fila, 0);
+		
+		int opcion = JOptionPane.showConfirmDialog(null, "¿Está seguro de eliminar el servicio " + codigo + "?", "Eliminar servicio", JOptionPane.YES_NO_OPTION);
+		
+		if(opcion == JOptionPane.YES_OPTION)
+		{
+			boolean confirmacion = Altice.getInstance().eliminarServicio(codigo);
+			
+			if(confirmacion)
+			{
+				JOptionPane.showMessageDialog(null, "Servicio eliminado correctamente.");
+				cargarServicios();
+			}
+			else
+			{
+				JOptionPane.showMessageDialog(null, "No se pudo eliminar el servicio. Verifique si pertenece a un plan activo.");
+			}
+		}
+		
+	}
+
+
+	private void eliminarPlanSeleccionado() {
+		
+		int fila = tableServicios.getSelectedRow();
+		
+		if(fila == -1)
+		{
+			JOptionPane.showMessageDialog(null, "Debe seleccionar un plan.");
+			return;
+		}
+		
+		String codigo = (String) tablePlanes.getValueAt(fila, 0);
+		
+		int opcion = JOptionPane.showConfirmDialog(null, "¿Está seguro de eliminar el plan " + codigo + "?", "Eliminar plan", JOptionPane.YES_NO_OPTION);
+		
+		if(opcion == JOptionPane.YES_OPTION)
+		{
+			boolean confirmacion = Altice.getInstance().eliminarPlan(codigo);
+			
+			if(confirmacion)
+			{
+				JOptionPane.showMessageDialog(null, "plan eliminado correctamente.");
+				cargarServicios();
+			}
+			else
+			{
+				JOptionPane.showMessageDialog(null, "No se pudo eliminar el plan.");
+			}
+		}
+		
+	}
+
 
 	private void marcarBoton(JButton elegido) {
 		btnNuevoPlan.setBackground(Color.WHITE);
@@ -312,6 +389,11 @@ public class PanelPlanesServicios extends JPanel {
 		
 		for(Plan aux : Altice.getInstance().getMisPlanes())
 		{
+			if(!aux.isEstado())
+			{
+				continue;
+			}
+			
 			String servicios = "";
 			
 			for(Servicio servicio : aux.getServicios())
@@ -338,6 +420,11 @@ public class PanelPlanesServicios extends JPanel {
 		
 		for(Servicio aux : Altice.getInstance().getMisServicios())
 		{
+			if(!aux.isEstado())
+			{
+				continue;
+			}
+			
 			String tipo = "";
 			
 			if(aux instanceof Internet)
