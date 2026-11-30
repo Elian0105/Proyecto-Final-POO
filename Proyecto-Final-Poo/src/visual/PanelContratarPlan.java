@@ -53,6 +53,9 @@ public class PanelContratarPlan extends JPanel {
 	private JButton btnBuscarCliente;
 	private Cliente clienteSeleccionado;
 	private JButton btnContratar;
+	private JScrollPane scrollPane;
+	private JSeparator separator;
+	private JLabel lblVendedor;
 
 	/**
 	 * Create the panel.
@@ -69,7 +72,7 @@ public class PanelContratarPlan extends JPanel {
 		lblNewLabel.setBounds(30, 20, 400, 45);
 		add(lblNewLabel);
 		
-		JLabel lblVendedor = new JLabel("Vendedor:");
+		lblVendedor = new JLabel("Vendedor:");
 		lblVendedor.setHorizontalAlignment(SwingConstants.RIGHT);
 		lblVendedor.setForeground(Color.DARK_GRAY);
 		lblVendedor.setFont(new Font("Arial", Font.PLAIN, 15));
@@ -82,7 +85,7 @@ public class PanelContratarPlan extends JPanel {
 		lblNewLabel_2.setBounds(30, 70, 750, 25);
 		add(lblNewLabel_2);
 		
-		JSeparator separator = new JSeparator();
+		separator = new JSeparator();
 		separator.setBackground(Color.WHITE);
 		separator.setForeground(Color.LIGHT_GRAY);
 		separator.setBounds(30, 110, 940, 2);
@@ -205,7 +208,7 @@ public class PanelContratarPlan extends JPanel {
 		cmbFiltroServicio.setFocusable(false);
 		add(cmbFiltroServicio);
 		
-		JScrollPane scrollPane = new JScrollPane();
+		scrollPane = new JScrollPane();
 		scrollPane.setBounds(30, 300, 940, 235);
 		scrollPane.getViewport().setBackground(Color.WHITE);
 		scrollPane.setBorder(new LineBorder(new Color(204, 204, 204)));
@@ -534,5 +537,26 @@ public class PanelContratarPlan extends JPanel {
 	    lblEstadoCliente.setText("");
 
 	    btnContratar.setEnabled(false);
+	}
+	
+	@Override
+	public void setBounds(int x, int y, int width, int height)
+	{
+		super.setBounds(x, y, width, height);
+		
+		if(scrollPane == null || btnContratar == null)
+		{
+			return;
+		}
+		
+		lblVendedor.setBounds(width - 330, 25, 300, 35);
+		separator.setBounds(30, 110, width - 60, 2);
+		lblNombreCliente.setBounds(500, 145, width - 530, 25);
+		lblEstadoCliente.setBounds(500, 175, width - 530, 25);
+		scrollPane.setBounds(30, 300, width - 60, height - 415);
+		lblSubtotal.setBounds(30, height - 100, 240, 25);
+		lblItbis.setBounds(280, height - 100, 200, 25);
+		lblTotal.setBounds(30, height - 70, 600, 35);
+		btnContratar.setBounds(width - 210, height - 90, 180, 45);
 	}
 }

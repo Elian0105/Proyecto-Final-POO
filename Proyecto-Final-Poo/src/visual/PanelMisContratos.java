@@ -44,6 +44,8 @@ public class PanelMisContratos extends JPanel {
 	private JLabel lblVendedor;
 	private JButton btnCancelarContrato;
 	private Contrato contratoSeleccionado;
+	private JSeparator separator;
+	private JScrollPane scrollPane;
 
 	/**
 	 * Create the panel.
@@ -52,7 +54,6 @@ public class PanelMisContratos extends JPanel {
 
 		setLayout(null);
 		setBackground(Color.WHITE);
-		setSize(1000, 650);
 
 		JLabel lblNewLabel = new JLabel("Mis contratos");
 		lblNewLabel.setForeground(Color.BLACK);
@@ -73,7 +74,7 @@ public class PanelMisContratos extends JPanel {
 		lblVendedor.setBounds(670, 25, 300, 35);
 		add(lblVendedor);
 
-		JSeparator separator = new JSeparator();
+		separator = new JSeparator();
 		separator.setForeground(Color.LIGHT_GRAY);
 		separator.setBounds(30, 110, 940, 2);
 		add(separator);
@@ -119,7 +120,7 @@ public class PanelMisContratos extends JPanel {
 			}
 		});
 
-		JScrollPane scrollPane = new JScrollPane();
+		scrollPane = new JScrollPane();
 		scrollPane.setBounds(30, 215, 940, 365);
 		scrollPane.getViewport().setBackground(Color.WHITE);
 		scrollPane.setBorder(new LineBorder(new Color(204, 204, 204)));
@@ -369,6 +370,23 @@ public class PanelMisContratos extends JPanel {
 		};
 
 		encabezado.setDefaultRenderer(renderer);
+	}
+	
+	@Override
+	public void setBounds(int x, int y, int width, int height)
+	{
+		super.setBounds(x, y, width, height);
+		
+		if(scrollPane == null || btnCancelarContrato == null)
+		{
+			return;
+		}
+		
+		lblVendedor.setBounds(width - 330, 25, 300, 35);
+		separator.setBounds(30, 110, width - 60, 2);
+		btnCancelarContrato.setBounds(width - 250, 150, 220, 40);
+		scrollPane.setBounds(30, 215, width - 60, height - 285);
+		lblTotalContratos.setBounds(30, height - 60, 400, 30);
 	}
 
 }

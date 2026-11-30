@@ -242,6 +242,10 @@ public class PanelPlanesServicios extends JPanel {
 	}
 
 	private void mostrarPlanes(boolean planes) {
+		
+		tablePlanes.clearSelection();
+		tableServicios.clearSelection();
+		
 		scrollPlanes.setVisible(planes);
 		scrollServicios.setVisible(!planes);
 		if(planes) {
@@ -280,7 +284,7 @@ public class PanelPlanesServicios extends JPanel {
 			return;
 		}
 		
-		String codigo = (String) tablePlanes.getValueAt(fila, 0);
+		String codigo = (String) tableServicios.getValueAt(fila, 0);
 		
 		int opcion = JOptionPane.showConfirmDialog(null, "¿Está seguro de eliminar el servicio " + codigo + "?", "Eliminar servicio", JOptionPane.YES_NO_OPTION);
 		
@@ -304,7 +308,7 @@ public class PanelPlanesServicios extends JPanel {
 
 	private void eliminarPlanSeleccionado() {
 		
-		int fila = tableServicios.getSelectedRow();
+		int fila = tablePlanes.getSelectedRow();
 		
 		if(fila == -1)
 		{
@@ -323,7 +327,7 @@ public class PanelPlanesServicios extends JPanel {
 			if(confirmacion)
 			{
 				JOptionPane.showMessageDialog(null, "plan eliminado correctamente.");
-				cargarServicios();
+				cargarPlanes();
 			}
 			else
 			{

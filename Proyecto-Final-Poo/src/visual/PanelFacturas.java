@@ -6,6 +6,8 @@ import java.awt.Component;
 import java.awt.Dimension;
 
 import javax.swing.JLabel;
+import javax.swing.JOptionPane;
+
 import java.awt.Font;
 import javax.swing.JButton;
 import javax.swing.JSeparator;
@@ -13,6 +15,7 @@ import javax.swing.JScrollPane;
 import javax.swing.JTable;
 import javax.swing.ListSelectionModel;
 import javax.swing.SwingConstants;
+import javax.swing.border.CompoundBorder;
 import javax.swing.border.EmptyBorder;
 import javax.swing.border.LineBorder;
 import javax.swing.table.DefaultTableCellRenderer;
@@ -23,13 +26,20 @@ import logico.Altice;
 import logico.Factura;
 
 import java.awt.event.ActionListener;
+import java.text.SimpleDateFormat;
+import java.util.Date;
 import java.awt.event.ActionEvent;
+import javax.swing.JTextField;
 
 public class PanelFacturas extends JPanel {
 	private JTable table;
 	private JButton btnGenerarFacturas;
 	private JButton btnPagarFactura;
 	private JScrollPane scrollPane; 
+	private JTextField txtBuscar;
+	private JButton btnBuscar;
+	private JLabel lblPeriodo;
+	private JSeparator separator;
 	public PanelFacturas() {
 		setBackground(Color.WHITE);
 		setLayout(null);
@@ -40,20 +50,20 @@ public class PanelFacturas extends JPanel {
 		lblNewLabel.setBounds(30, 20, 350, 45);
 		add(lblNewLabel);
 
-		JLabel lblPeriodo = new JLabel("Per\u00EDodo actual:");
+		lblPeriodo = new JLabel("Per\u00EDodo actual:");
 		lblPeriodo.setHorizontalAlignment(SwingConstants.RIGHT);
 		lblPeriodo.setForeground(Color.GRAY);
 		lblPeriodo.setFont(new Font("Arial", Font.PLAIN, 15));
 		lblPeriodo.setBounds(670, 25, 300, 35);
 		add(lblPeriodo);
 
-		JLabel lblNewLabel_2 = new JLabel("Consulta, genera y administra las facturas de los clientes de Altice.");
+		JLabel lblNewLabel_2 = new JLabel("Genera y administra las facturas");
 		lblNewLabel_2.setForeground(Color.GRAY);
 		lblNewLabel_2.setFont(new Font("Arial", Font.PLAIN, 14));
 		lblNewLabel_2.setBounds(30, 70, 650, 25);
 		add(lblNewLabel_2);
 
-		JSeparator separator = new JSeparator();
+		separator = new JSeparator();
 		separator.setForeground(Color.BLACK);
 		separator.setBackground(Color.BLACK);
 		separator.setBounds(30, 110, 940, 2);
@@ -63,29 +73,33 @@ public class PanelFacturas extends JPanel {
 		btnGenerarFacturas.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
 				marcarBoton(btnGenerarFacturas);
+				generarFacturas();
 			}
 		});
 		btnGenerarFacturas.setFont(new Font("Arial", Font.BOLD, 15));
 		btnGenerarFacturas.setFocusPainted(false);
 		btnGenerarFacturas.setOpaque(true);
 		btnGenerarFacturas.setBorder(new LineBorder(Color.BLACK, 2));
-		btnGenerarFacturas.setBounds(30, 135, 200, 45);
+		btnGenerarFacturas.setBounds(30, 195, 200, 45);
 		add(btnGenerarFacturas);
 
 		btnPagarFactura = new JButton("Pagar factura");
 		btnPagarFactura.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
 				marcarBoton(btnPagarFactura);
+				pagarFacturaSeleccionada();
 			}
 		});
 		btnPagarFactura.setFont(new Font("Arial", Font.BOLD, 15));
 		btnPagarFactura.setFocusPainted(false);
 		btnPagarFactura.setOpaque(true);
 		btnPagarFactura.setBorder(new LineBorder(Color.BLACK, 2));
-		btnPagarFactura.setBounds(245, 135, 180, 45);
+		btnPagarFactura.setBounds(245, 195, 180, 45);
 		add(btnPagarFactura);
 
 		scrollPane = new JScrollPane();
+		scrollPane.setSize(940, 370);
+		scrollPane.setLocation(30, 260);
 		scrollPane.getViewport().setBackground(Color.WHITE);
 		scrollPane.setBorder(new LineBorder(new Color(204, 204, 204)));
 		add(scrollPane);
@@ -114,6 +128,31 @@ public class PanelFacturas extends JPanel {
 		scrollPane.setViewportView(table);
 
 		marcarBoton(btnGenerarFacturas);
+		
+		txtBuscar = new JTextField();
+		txtBuscar.setBackground(Color.WHITE);
+		txtBuscar.setToolTipText("Buscar por c\u00F3digo de factura");
+		txtBuscar.setFont(new Font("Arial", Font.PLAIN, 15));
+		txtBuscar.setBounds(30, 135, 800, 45);
+		txtBuscar.setBorder(new CompoundBorder(new LineBorder(new Color(204, 204, 204)), new EmptyBorder(0, 10, 0, 0)));
+		add(txtBuscar);
+		txtBuscar.setColumns(10);
+		
+		btnBuscar = new JButton("Buscar");
+		btnBuscar.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				cargarFacturas();
+			}
+		});
+		btnBuscar.setForeground(Color.BLACK);
+		btnBuscar.setBackground(Color.WHITE);
+		btnBuscar.setBorder(new LineBorder(Color.BLACK, 2));
+		btnBuscar.setFocusPainted(false);
+		btnBuscar.setOpaque(true);
+		btnBuscar.setFont(new Font("Arial", Font.BOLD, 15));
+		btnBuscar.setBounds(845, 135, 125, 45);
+		add(btnBuscar);
+		mostrarPeriodo();
 		cargarFacturas();
 	}
 
@@ -121,29 +160,21 @@ public class PanelFacturas extends JPanel {
 	@Override
 	public void setBounds(int x, int y, int width, int height) {
 		super.setBounds(x, y, width, height);
-		int margin = 30;
-		int contentW = width - 2 * margin;
-		int contentH = height - 200;
-		for (Component c : getComponents()) {
-			if (c instanceof JSeparator) c.setBounds(margin, 110, contentW, 2);
-			if (c instanceof JScrollPane) c.setBounds(margin, 200, contentW, contentH);
+		
+		if(scrollPane == null || btnBuscar == null)
+		{
+			return;
 		}
+		
+		lblPeriodo.setBounds(width - 330, 25, 300, 35);
+		separator.setBounds(30, 110, width - 60, 2);
+		txtBuscar.setBounds(30, 135, width - 200, 45);
+		btnBuscar.setBounds(width - 155, 135, 125, 45);
+		btnGenerarFacturas.setBounds(30, 195, 200, 45);
+		btnPagarFactura.setBounds(245, 195, 180, 45);
+		scrollPane.setBounds(30, 260, width - 60, height - 280);
 	}
-
-	private void cargarFacturas()
-	{
-		DefaultTableModel modelo = (DefaultTableModel) table.getModel();
-
-		modelo.setRowCount(0);
-
-		for (Factura aux : Altice.getInstance().getMisFacturas()) {
-
-			Object[] fila = {aux.getId(), aux.getContrato().getCliente().getNombre(), aux.getContrato().getPlan().getNombre(), aux.getTotal(),  aux.isPagado() ? "Pagada" : "Pendiente"};
-
-			modelo.addRow(fila);
-		}
-	}
-
+	
 	private void marcarBoton(JButton elegido) {
 		btnGenerarFacturas.setBackground(Color.WHITE);
 		btnGenerarFacturas.setForeground(Color.BLACK);
@@ -187,5 +218,99 @@ public class PanelFacturas extends JPanel {
 			}
 		};
 		encabezado.setDefaultRenderer(renderer);
+	}
+	
+	private void mostrarPeriodo()
+	{
+		SimpleDateFormat formato = new SimpleDateFormat("yyyy-MM");
+		String periodo = formato.format(new Date());
+		
+		lblPeriodo.setText("Período actual: " + periodo);
+	}
+	
+	private void cargarFacturas()
+	{
+		DefaultTableModel modelo = (DefaultTableModel) table.getModel();
+		
+		modelo.setRowCount(0);
+		
+		String buscar = txtBuscar.getText().trim().toLowerCase();
+		
+		for(Factura aux : Altice.getInstance().getMisFacturas())
+		{
+			if(aux.getId().toLowerCase().contains(buscar))
+			{
+				Object[] fila = {aux.getId(), aux.getContrato().getCliente().getNombre(), aux.getContrato().getPlan().getNombre(), aux.getTotal(),
+						aux.isPagado() ? "Pagada" : "Pendiente"};
+		
+				modelo.addRow(fila);
+			}
+		}
+	}
+	
+	private void generarFacturas()
+	{
+		int opcion = JOptionPane.showConfirmDialog(null, "¿Desea generar las facturas del período actual?", "Generar facturas", JOptionPane.YES_NO_OPTION);
+		
+		if(opcion == JOptionPane.YES_OPTION)
+		{
+			String sucursal = Altice.getLoginUser().getSucursal();
+			
+			int cantidad = Altice.getInstance().generarFacturas(sucursal);
+			
+			if(cantidad > 0)
+			{
+				Login.guardarDatos();
+				
+				JOptionPane.showMessageDialog(null, "Facturas generadas correctamente: " + cantidad);
+			}
+			else
+			{
+				JOptionPane.showMessageDialog(null, "No hay nuevas facturas para generar.");
+			}
+			
+			txtBuscar.setText("");
+			mostrarPeriodo();
+			cargarFacturas();
+		}
+	}
+	
+	private void pagarFacturaSeleccionada()
+	{
+		int fila = table.getSelectedRow();
+		
+		if(fila == -1)
+		{
+			JOptionPane.showMessageDialog(null, "Debe seleccionar una factura.");
+			return;
+		}
+		
+		String id = table.getValueAt(fila, 0).toString();
+		
+		Factura factura = Altice.getInstance().buscarFactura(id);
+		
+		if(factura == null || factura.isPagado())
+		{
+			JOptionPane.showMessageDialog(null, "La factura no está disponible para pagar.");
+			return;
+		}
+		
+		int opcion = JOptionPane.showConfirmDialog(null, "¿Desea pagar la factura " + id + "?\nTotal: RD$" + factura.getTotal(), "Pagar factura", JOptionPane.YES_NO_OPTION);
+		
+		if(opcion == JOptionPane.YES_OPTION)
+		{
+			if(Altice.getInstance().pagarFactura(id))
+			{
+				Login.guardarDatos();
+				
+				JOptionPane.showMessageDialog(null, "Factura pagada correctamente.");
+				
+				cargarFacturas();
+			}
+			else
+			{
+				JOptionPane.showMessageDialog(null, "No se pudo pagar la factura.");
+			}
+		}
 	}
 }
