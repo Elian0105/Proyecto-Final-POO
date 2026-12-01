@@ -29,6 +29,7 @@ import java.awt.event.ActionListener;
 import java.awt.event.ActionEvent;
 
 import logico.Empleado;
+import servidor.Servidor;
 import logico.Comercial;
 import javax.swing.JOptionPane;
 import java.awt.event.ActionListener;
@@ -41,6 +42,10 @@ public class Login extends JFrame {
 	private JPasswordField txtContrasena;
 
 	public static void main(String[] args) {
+		
+		Servidor servidor = new Servidor();
+		servidor.start();
+		
 		try {
 			FileInputStream archivo = new FileInputStream("altice.dat");
 			ObjectInputStream entrada = new ObjectInputStream(archivo);

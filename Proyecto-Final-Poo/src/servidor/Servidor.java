@@ -23,9 +23,15 @@ public class Servidor extends Thread{
 		{
 			ServerSocket servidor = new ServerSocket(7000);
 			
+			System.out.println("Servidor iniciado correctamente.");
+			
 			while(true)
 			{	
+				System.out.println("Esperando cliente...");
+				
 				Socket info = servidor.accept();
+				
+				System.out.println("Cliente conectado.");
 				
 				String archivo = formatoArchivo();
 				
@@ -43,6 +49,8 @@ public class Servidor extends Thread{
 				entrada.close();
 				salida.close();
 				info.close();
+				
+				System.out.println("Respaldo guardado: " + archivo);
 			}
 		}
 		catch(IOException e)
