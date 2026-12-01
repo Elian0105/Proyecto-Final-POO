@@ -5,8 +5,7 @@ import java.awt.Color;
 import java.awt.Component;
 import java.awt.Dimension;
 import java.awt.Font;
-import java.util.Calendar;
-import java.util.Date;
+import java.text.SimpleDateFormat;
 
 import javax.swing.JButton;
 import javax.swing.JLabel;
@@ -177,7 +176,7 @@ public class PanelConsultarCliente extends JPanel {
 		else {
 			lblEstado.setText("Inactivo");
 		}
-		lblDeuda.setText("RD$" + cli.getDeuda());
+		lblDeuda.setText("RD$" + cli.calcularDeudaPendiente());
 
 		DefaultTableModel modelo = (DefaultTableModel) table.getModel();
 		modelo.setRowCount(0);
@@ -187,7 +186,7 @@ public class PanelConsultarCliente extends JPanel {
 			if(con.isEstado()) {
 				estado = "Activo";
 			}
-			Object[] fila = {con.getId(), con.getPlan().getNombre(), fechaTexto(con.getFechaInicializacion()), "RD$" + con.getPrecioMensual(), cli.facturasPendientesContrato(con), estado};
+			Object[] fila = {con.getId(), con.getPlan().getNombre(), new SimpleDateFormat("dd/MM/yyyy").format(con.getFechaInicializacion()), "RD$" + con.getPrecioMensual(), cli.facturasPendientesContrato(con), estado};
 			modelo.addRow(fila);
 		}
 	}
@@ -203,17 +202,6 @@ public class PanelConsultarCliente extends JPanel {
 		modelo.setRowCount(0);
 	}
 
-	private String fechaTexto(Date fecha) {
-		if(fecha == null) {
-			return "-";
-		}
-		Calendar calendario = Calendar.getInstance();
-		calendario.setTime(fecha);
-		int dia = calendario.get(Calendar.DAY_OF_MONTH);
-		int mes = calendario.get(Calendar.MONTH) + 1;
-		int anio = calendario.get(Calendar.YEAR);
-		return dia + "/" + mes + "/" + anio;
-	}
 
 	private void darEstiloTabla(JTable tabla) {
 		tabla.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);

@@ -593,7 +593,20 @@ public class Altice implements Serializable {
 			return false;
 		}
 		
-		return factura.pagar();
+		boolean pagada = factura.pagar();
+		
+		if(pagada)
+		{
+			Contrato contrato = factura.getContrato();
+			Cliente cliente = contrato.getCliente();
+			
+			if(!contrato.isEstado() && cliente.facturasPendientesContrato(contrato) < 2)
+			{
+				contrato.setEstado(true);
+			}
+		}
+		
+		return pagada;
 	}
 	
 	public ArrayList<Internet> listaServiciosInternet()

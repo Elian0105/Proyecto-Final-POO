@@ -16,6 +16,7 @@ import javax.swing.ImageIcon;
 import javax.swing.JButton;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
+import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.SwingConstants;
 import javax.swing.border.CompoundBorder;
@@ -23,6 +24,7 @@ import javax.swing.border.EmptyBorder;
 import javax.swing.border.LineBorder;
 import javax.swing.border.MatteBorder;
 
+import cliente.ClienteRespaldo;
 import logico.Altice;
 import logico.Empleado;
 
@@ -36,6 +38,7 @@ public class PrincipalAdmin extends JFrame {
 	private JButton btnClientes;
 	private JButton btnPlanes;
 	private JButton btnFacturas;
+	private JButton btnRespaldo;
 	private JButton btnCerrarSesion;
 	private CardLayout cartas;
 
@@ -118,6 +121,40 @@ public class PrincipalAdmin extends JFrame {
 			}
 		});
 		panelMenu.add(btnFacturas);
+
+		btnRespaldo = new JButton("Respaldar datos");
+		btnRespaldo.addMouseListener(new MouseAdapter() {
+			@Override
+			public void mousePressed(MouseEvent e) {
+				btnRespaldo.setBackground(new Color(60, 60, 60));
+			}
+			@Override
+			public void mouseReleased(MouseEvent e) {
+				btnRespaldo.setBackground(Color.BLACK);
+			}
+		});
+		btnRespaldo.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				Login.guardarDatos();
+				if(ClienteRespaldo.enviarRespaldo()) {
+					JOptionPane.showMessageDialog(null, "Archivo de respaldo enviado correctamente.", "Respaldo", JOptionPane.INFORMATION_MESSAGE);
+				}
+				else {
+					JOptionPane.showMessageDialog(null, "Error al enviar el respaldo. Verifique que el servidor est\u00E9 encendido.", "Respaldo", JOptionPane.ERROR_MESSAGE);
+				}
+			}
+		});
+		btnRespaldo.setHorizontalAlignment(SwingConstants.LEFT);
+		btnRespaldo.setForeground(Color.LIGHT_GRAY);
+		btnRespaldo.setFont(new Font("Arial", Font.BOLD, 17));
+		btnRespaldo.setContentAreaFilled(false);
+		btnRespaldo.setOpaque(true);
+		btnRespaldo.setBorderPainted(false);
+		btnRespaldo.setFocusPainted(false);
+		btnRespaldo.setBorder(new EmptyBorder(0, 35, 0, 0));
+		btnRespaldo.setBackground(Color.BLACK);
+		btnRespaldo.setBounds(0, 550, 240, 50);
+		panelMenu.add(btnRespaldo);
 
 		btnCerrarSesion = new JButton("Cerrar sesi\u00F3n");
 		btnCerrarSesion.addMouseListener(new MouseAdapter() {
@@ -204,6 +241,7 @@ public class PrincipalAdmin extends JFrame {
 
 		panelMenu.setBounds(0, 0, menuW, h);
 		panelContenido.setBounds(menuW, 0, w - menuW, h);
+		btnRespaldo.setBounds(0, h - 100, menuW, 50);
 		btnCerrarSesion.setBounds(0, h - 50, menuW, 50);
 		contentPane.revalidate();
 		contentPane.repaint();

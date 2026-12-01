@@ -5,8 +5,7 @@ import java.awt.Color;
 import java.awt.Component;
 import java.awt.Dimension;
 import java.awt.Font;
-import java.util.Calendar;
-import java.util.Date;
+import java.text.SimpleDateFormat;
 
 import javax.swing.JButton;
 import javax.swing.JLabel;
@@ -157,7 +156,7 @@ public class PanelPagarFactura extends JPanel {
 				if(fac.isPagado()) {
 					estado = "Pagada";
 				}
-				Object[] fila = {fac.getId(), fac.getContrato().getId(), fac.getPeriodo(), fechaTexto(fac.getFecha()), "RD$" + fac.getTotal(), estado};
+				Object[] fila = {fac.getId(), fac.getContrato().getId(), fac.getPeriodo(), new SimpleDateFormat("dd/MM/yyyy").format(fac.getFecha()), "RD$" + fac.getTotal(), estado};
 				modelo.addRow(fila);
 			}
 			int pendientes = miCliente.facturasPendiente();
@@ -197,17 +196,6 @@ public class PanelPagarFactura extends JPanel {
 		}
 	}
 
-	private String fechaTexto(Date fecha) {
-		if(fecha == null) {
-			return "-";
-		}
-		Calendar calendario = Calendar.getInstance();
-		calendario.setTime(fecha);
-		int dia = calendario.get(Calendar.DAY_OF_MONTH);
-		int mes = calendario.get(Calendar.MONTH) + 1;
-		int anio = calendario.get(Calendar.YEAR);
-		return dia + "/" + mes + "/" + anio;
-	}
 
 	private void darEstiloTabla(JTable tabla) {
 		tabla.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
