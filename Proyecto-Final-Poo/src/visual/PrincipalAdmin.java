@@ -42,6 +42,7 @@ public class PrincipalAdmin extends JFrame {
 	private JButton btnRespaldo;
 	private JButton btnCerrarSesion;
 	private CardLayout cartas;
+	private PanelReportes panelReportes;
 
 	public PrincipalAdmin() {
 		setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
@@ -127,6 +128,7 @@ public class PrincipalAdmin extends JFrame {
 		btnReportes.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
 				seleccionarMenu(btnReportes, "Reportes");
+				panelReportes.actualizarGraficos();
 			}
 		});
 		panelMenu.add(btnReportes);
@@ -239,7 +241,8 @@ public class PrincipalAdmin extends JFrame {
 		panelContenido.add(new PanelClientes(), "Clientes");
 		panelContenido.add(new PanelPlanesServicios(), "Planes");
 		panelContenido.add(new PanelFacturas(), "Facturas");
-		panelContenido.add(new PanelReportes(), "Reportes");
+		panelReportes = new PanelReportes();
+		panelContenido.add(panelReportes, "Reportes");
 
 		seleccionarMenu(btnInicio, "Inicio");
 	}

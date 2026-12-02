@@ -78,6 +78,20 @@ public class PanelReportes extends JPanel {
 		ajustarGraficos();
 	}
 	
+	public void actualizarGraficos()
+	{
+		panelGraficos.removeAll();
+		
+		crearGraficoContratosPorPlan();
+		graficoFacturacionPorSucursal();
+		graficoFacturacionPorPeriodo();
+		
+		ajustarGraficos();
+		
+		panelGraficos.revalidate();
+		panelGraficos.repaint();
+	}
+	
 	private void ajustarGraficos()
 	{
 		int ancho = panelGraficos.getWidth();
