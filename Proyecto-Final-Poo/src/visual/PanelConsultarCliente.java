@@ -5,18 +5,20 @@ import java.awt.Color;
 import java.awt.Component;
 import java.awt.Dimension;
 import java.awt.Font;
+import java.text.ParseException;
 import java.text.SimpleDateFormat;
 
 import javax.swing.JButton;
+import javax.swing.JFormattedTextField;
 import javax.swing.JLabel;
 import javax.swing.JOptionPane;
 import javax.swing.JScrollPane;
 import javax.swing.JTable;
-import javax.swing.JTextField;
 import javax.swing.ListSelectionModel;
 import javax.swing.SwingConstants;
 import javax.swing.border.CompoundBorder;
 import javax.swing.border.EmptyBorder;
+import javax.swing.text.MaskFormatter;
 import javax.swing.border.LineBorder;
 import javax.swing.table.DefaultTableCellRenderer;
 import javax.swing.table.DefaultTableModel;
@@ -31,7 +33,7 @@ import java.awt.event.ActionListener;
 import java.awt.event.ActionEvent;
 
 public class PanelConsultarCliente extends JPanel {
-	private JTextField txtCedula;
+	private JFormattedTextField txtCedula;
 	private JButton btnBuscar;
 	private JLabel lblUsuario;
 	private JPanel panelDatos;
@@ -71,7 +73,14 @@ public class PanelConsultarCliente extends JPanel {
 		lblSubtitulo.setBounds(30, 75, 300, 25);
 		add(lblSubtitulo);
 
-		txtCedula = new JTextField();
+		try {
+			MaskFormatter mascaraCedula = new MaskFormatter("###-#######-#");
+			mascaraCedula.setPlaceholderCharacter('_');
+			txtCedula = new JFormattedTextField(mascaraCedula);
+		} catch (ParseException e) {
+			txtCedula = new JFormattedTextField();
+		}
+		txtCedula.setFocusLostBehavior(JFormattedTextField.COMMIT);
 		txtCedula.setFont(new Font("Arial", Font.PLAIN, 15));
 		txtCedula.setBorder(new CompoundBorder(new LineBorder(new Color(204, 204, 204)), new EmptyBorder(0, 10, 0, 0)));
 		txtCedula.setBounds(30, 105, 300, 45);

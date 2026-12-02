@@ -3,12 +3,14 @@ package visual;
 import java.awt.BorderLayout;
 import java.awt.Color;
 import java.awt.Font;
+import java.text.ParseException;
 import java.util.Date;
 
 import javax.swing.DefaultComboBoxModel;
 import javax.swing.JButton;
 import javax.swing.JComboBox;
 import javax.swing.JDialog;
+import javax.swing.JFormattedTextField;
 import javax.swing.JLabel;
 import javax.swing.JOptionPane;
 import javax.swing.JPanel;
@@ -19,6 +21,7 @@ import javax.swing.JTextField;
 import javax.swing.SpinnerDateModel;
 import javax.swing.border.CompoundBorder;
 import javax.swing.border.EmptyBorder;
+import javax.swing.text.MaskFormatter;
 import javax.swing.border.LineBorder;
 
 import logico.Administrativo;
@@ -32,9 +35,9 @@ import java.awt.event.ActionEvent;
 public class RegEmpleado extends JDialog {
 
 	private final JPanel contentPanel = new JPanel();
-	private JTextField txtCedula;
+	private JFormattedTextField txtCedula;
 	private JTextField txtNombre;
-	private JTextField txtTelefono;
+	private JFormattedTextField txtTelefono;
 	private JTextField txtCorreo;
 	private JTextField txtDireccion;
 	private JSpinner spnFechaNacimiento;
@@ -42,6 +45,7 @@ public class RegEmpleado extends JDialog {
 	private JComboBox<String> cbxTipo;
 	private JTextField txtUsuario;
 	private JPasswordField txtContrasena;
+	private JLabel lblContrasena;
 	private JTextField txtPuesto;
 	private JComboBox<String> cbxSucursal;
 	private JTextField txtSueldo;
@@ -88,7 +92,14 @@ public class RegEmpleado extends JDialog {
 		lblCedula.setBounds(30, 52, 255, 20);
 		contentPanel.add(lblCedula);
 
-		txtCedula = new JTextField();
+		try {
+			MaskFormatter mascaraCedula = new MaskFormatter("###-#######-#");
+			mascaraCedula.setPlaceholderCharacter('_');
+			txtCedula = new JFormattedTextField(mascaraCedula);
+		} catch (ParseException e) {
+			txtCedula = new JFormattedTextField();
+		}
+		txtCedula.setFocusLostBehavior(JFormattedTextField.COMMIT);
 		txtCedula.setBackground(Color.WHITE);
 		txtCedula.setFont(new Font("Arial", Font.PLAIN, 15));
 		txtCedula.setBorder(new CompoundBorder(new LineBorder(new Color(204, 204, 204)), new EmptyBorder(0, 8, 0, 0)));
@@ -111,7 +122,14 @@ public class RegEmpleado extends JDialog {
 		lblTelefono.setBounds(30, 112, 255, 20);
 		contentPanel.add(lblTelefono);
 
-		txtTelefono = new JTextField();
+		try {
+			MaskFormatter mascaraTelefono = new MaskFormatter("(###) ###-####");
+			mascaraTelefono.setPlaceholderCharacter('_');
+			txtTelefono = new JFormattedTextField(mascaraTelefono);
+		} catch (ParseException e) {
+			txtTelefono = new JFormattedTextField();
+		}
+		txtTelefono.setFocusLostBehavior(JFormattedTextField.COMMIT);
 		txtTelefono.setFont(new Font("Arial", Font.PLAIN, 15));
 		txtTelefono.setBorder(new CompoundBorder(new LineBorder(new Color(204, 204, 204)), new EmptyBorder(0, 8, 0, 0)));
 		txtTelefono.setBounds(30, 134, 255, 30);
@@ -203,7 +221,7 @@ public class RegEmpleado extends JDialog {
 		txtUsuario.setBounds(30, 348, 255, 30);
 		contentPanel.add(txtUsuario);
 
-		JLabel lblContrasena = new JLabel("Contrase\u00F1a");
+		lblContrasena = new JLabel("Contrase\u00F1a");
 		lblContrasena.setFont(new Font("Arial", Font.PLAIN, 15));
 		lblContrasena.setBounds(310, 326, 255, 20);
 		contentPanel.add(lblContrasena);
@@ -374,6 +392,7 @@ public class RegEmpleado extends JDialog {
 		else {
 			setTitle("Modificar Empleado");
 			btnRegistrar.setText("Modificar");
+			lblContrasena.setText("Contrase\u00F1a nueva (opcional)");
 			txtCedula.setText(miEmpleado.getCedula());
 			txtCedula.setEditable(false);
 			txtNombre.setText(miEmpleado.getNombre());
@@ -385,7 +404,6 @@ public class RegEmpleado extends JDialog {
 			}
 			txtId.setText(miEmpleado.getIdEmpleado());
 			txtUsuario.setText(miEmpleado.getUsuario());
-			txtContrasena.setText(miEmpleado.getContrasena());
 			txtPuesto.setText(miEmpleado.getPuesto());
 			cbxSucursal.setSelectedItem(miEmpleado.getSucursal());
 			txtSueldo.setText("" + miEmpleado.getSueldoBase());
@@ -435,20 +453,32 @@ public class RegEmpleado extends JDialog {
 
 	private void guardar() {
 		String cedula = txtCedula.getText();
-		String nombre = txtNombre.getText();
+		String nombre = formatearNombre(txtNombre.getText());
 		String telefono = txtTelefono.getText();
-		String correo = txtCorreo.getText();
-		String direccion = txtDireccion.getText();
+		String correo = txtCorreo.getText().trim();
+		String direccion = formatearNombre(txtDireccion.getText());
 		Date fechaNacimiento = (Date) spnFechaNacimiento.getValue();
 		String usuario = txtUsuario.getText();
 		String contrasena = new String(txtContrasena.getPassword());
-		String puesto = txtPuesto.getText();
+		String puesto = formatearNombre(txtPuesto.getText());
 		String sucursal = cbxSucursal.getSelectedItem().toString();
 		Date fechaIngreso = (Date) spnFechaIngreso.getValue();
 		String tipo = cbxTipo.getSelectedItem().toString();
 
-		if(cedula.isEmpty() || nombre.isEmpty() || telefono.isEmpty() || correo.isEmpty() || direccion.isEmpty() || usuario.isEmpty() || contrasena.isEmpty() || puesto.isEmpty() || sucursal.isEmpty() || txtSueldo.getText().isEmpty()) {
+		if(nombre.isEmpty() || correo.isEmpty() || direccion.isEmpty() || usuario.isEmpty() || (contrasena.isEmpty() && miEmpleado == null) || puesto.isEmpty() || sucursal.isEmpty() || txtSueldo.getText().isEmpty()) {
 			JOptionPane.showMessageDialog(null, "Debe llenar todos los campos.", "Aviso", JOptionPane.WARNING_MESSAGE);
+			return;
+		}
+		if(cedula.contains("_") || cedula.trim().isEmpty()) {
+			JOptionPane.showMessageDialog(null, "La c\u00E9dula debe tener los 11 d\u00EDgitos.", "Aviso", JOptionPane.WARNING_MESSAGE);
+			return;
+		}
+		if(telefono.contains("_") || telefono.trim().isEmpty()) {
+			JOptionPane.showMessageDialog(null, "El tel\u00E9fono debe tener los 10 d\u00EDgitos.", "Aviso", JOptionPane.WARNING_MESSAGE);
+			return;
+		}
+		if(!correo.contains("@") || !correo.contains(".")) {
+			JOptionPane.showMessageDialog(null, "El correo no es v\u00E1lido.", "Aviso", JOptionPane.WARNING_MESSAGE);
 			return;
 		}
 		if(miEmpleado == null && existeCedula(cedula)) {
@@ -476,6 +506,10 @@ public class RegEmpleado extends JDialog {
 			JOptionPane.showMessageDialog(null, "Sueldo, comisi\u00F3n y bono deben ser n\u00FAmeros.", "Aviso", JOptionPane.WARNING_MESSAGE);
 			return;
 		}
+		if(sueldo < 0 || comision < 0 || bono < 0) {
+			JOptionPane.showMessageDialog(null, "Sueldo, comisi\u00F3n y bono no pueden ser negativos.", "Aviso", JOptionPane.WARNING_MESSAGE);
+			return;
+		}
 		if(tipo.equals("Administrativo") && departamento.isEmpty()) {
 			JOptionPane.showMessageDialog(null, "Debe escribir el departamento.", "Aviso", JOptionPane.WARNING_MESSAGE);
 			return;
@@ -487,7 +521,7 @@ public class RegEmpleado extends JDialog {
 				nuevo = new Comercial(cedula, nombre, telefono, correo, direccion, fechaNacimiento, txtId.getText(), usuario, contrasena, sueldo, puesto, sucursal, fechaIngreso, comision);
 			}
 			else if(tipo.equals("Administrativo")) {
-				nuevo = new Administrativo(cedula, nombre, telefono, correo, direccion, fechaNacimiento, txtId.getText(), usuario, contrasena, sueldo, puesto, sucursal, fechaIngreso, departamento, bono);
+				nuevo = new Administrativo(cedula, nombre, telefono, correo, direccion, fechaNacimiento, txtId.getText(), usuario, contrasena, sueldo, puesto, sucursal, fechaIngreso, formatearNombre(departamento), bono);
 			}
 			else {
 				nuevo = new Empleado(cedula, nombre, telefono, correo, direccion, fechaNacimiento, txtId.getText(), usuario, contrasena, sueldo, puesto, sucursal, fechaIngreso);
@@ -502,7 +536,9 @@ public class RegEmpleado extends JDialog {
 			miEmpleado.setDireccion(direccion);
 			miEmpleado.setFechaNacimiento(fechaNacimiento);
 			miEmpleado.setUsuario(usuario);
-			miEmpleado.setContrasena(contrasena);
+			if(!contrasena.isEmpty()) {
+				miEmpleado.setContrasena(contrasena);
+			}
 			miEmpleado.setPuesto(puesto);
 			miEmpleado.setSucursal(sucursal);
 			miEmpleado.setSueldoBase(sueldo);
@@ -511,12 +547,35 @@ public class RegEmpleado extends JDialog {
 				((Comercial) miEmpleado).setComisionPorContrato(comision);
 			}
 			else if(miEmpleado instanceof Administrativo) {
-				((Administrativo) miEmpleado).setDepartamento(departamento);
+				((Administrativo) miEmpleado).setDepartamento(formatearNombre(departamento));
 				((Administrativo) miEmpleado).setBono(bono);
 			}
 			Altice.getInstance().modificarEmpleado(miEmpleado);
 			JOptionPane.showMessageDialog(null, "Empleado modificado correctamente.", "Informaci\u00F3n", JOptionPane.INFORMATION_MESSAGE);
 		}
 		dispose();
+	}
+
+	private String formatearNombre(String texto) {
+		String resultado = "";
+		boolean mayuscula = true;
+		String limpio = texto.trim();
+		for(int i = 0; i < limpio.length(); i++) {
+			String letra = limpio.substring(i, i + 1);
+			if(letra.equals(" ")) {
+				if(!resultado.endsWith(" ")) {
+					resultado += letra;
+				}
+				mayuscula = true;
+			}
+			else if(mayuscula) {
+				resultado += letra.toUpperCase();
+				mayuscula = false;
+			}
+			else {
+				resultado += letra.toLowerCase();
+			}
+		}
+		return resultado;
 	}
 }

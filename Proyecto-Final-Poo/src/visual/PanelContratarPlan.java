@@ -6,13 +6,16 @@ import java.awt.Cursor;
 import java.awt.Dimension;
 
 import javax.swing.JPanel;
+import javax.swing.JFormattedTextField;
 import javax.swing.JLabel;
 import javax.swing.JOptionPane;
 
 import java.awt.Font;
+import java.text.ParseException;
 import javax.swing.JSeparator;
 import javax.swing.SwingConstants;
 import javax.swing.border.EmptyBorder;
+import javax.swing.text.MaskFormatter;
 import javax.swing.border.LineBorder;
 import javax.swing.event.DocumentEvent;
 import javax.swing.event.DocumentListener;
@@ -41,7 +44,7 @@ import java.awt.event.ActionListener;
 import java.awt.event.ActionEvent;
 
 public class PanelContratarPlan extends JPanel {
-	private JTextField txtCedula;
+	private JFormattedTextField txtCedula;
 	private JTextField txtBuscarPlan;
 	private JTable table;
 	private JComboBox cmbFiltroServicio;
@@ -103,7 +106,14 @@ public class PanelContratarPlan extends JPanel {
 		lblNewLabel_4.setBounds(30, 125, 250, 25);
 		add(lblNewLabel_4);
 		
-		txtCedula = new JTextField();
+		try {
+			MaskFormatter mascaraCedula = new MaskFormatter("###-#######-#");
+			mascaraCedula.setPlaceholderCharacter('_');
+			txtCedula = new JFormattedTextField(mascaraCedula);
+		} catch (ParseException e) {
+			txtCedula = new JFormattedTextField();
+		}
+		txtCedula.setFocusLostBehavior(JFormattedTextField.COMMIT);
 		txtCedula.setHorizontalAlignment(SwingConstants.LEFT);
 		txtCedula.setBackground(Color.WHITE);
 		txtCedula.setBorder(new LineBorder(Color.LIGHT_GRAY));
@@ -122,10 +132,10 @@ public class PanelContratarPlan extends JPanel {
 				clienteSeleccionado = null;
 				btnContratar.setEnabled(false);
 				
-				if(cedula.isEmpty())
+				if(cedula.isEmpty() || cedula.contains("_"))
 		        {
 		            lblNombreCliente.setText("Cliente no seleccionado");
-		            lblEstadoCliente.setText("Ingrese una cédula");
+		            lblEstadoCliente.setText("Ingrese una c\u00E9dula");
 		            lblEstadoCliente.setForeground(Color.RED);
 		            return;
 		        }
@@ -135,7 +145,7 @@ public class PanelContratarPlan extends JPanel {
 		        if(clienteSeleccionado == null)
 		        {
 		            lblNombreCliente.setText("Cliente no encontrado");
-		            lblEstadoCliente.setText("Verifique la cédula ingresada");
+		            lblEstadoCliente.setText("Verifique la c\u00E9dula ingresada");
 		            lblEstadoCliente.setForeground(Color.RED);
 		            return;
 		        }
@@ -475,7 +485,7 @@ public class PanelContratarPlan extends JPanel {
 			{
 				JOptionPane.showMessageDialog(null, "Contrato registrado correctamente.");
 				
-				txtCedula.setText("");
+				txtCedula.setValue(null);
 				table.clearSelection();
 				limpiarCliente();
 				actualizarPrecios();

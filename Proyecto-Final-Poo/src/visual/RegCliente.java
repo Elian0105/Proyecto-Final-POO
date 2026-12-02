@@ -3,10 +3,12 @@ package visual;
 import java.awt.BorderLayout;
 import java.awt.Color;
 import java.awt.Font;
+import java.text.ParseException;
 import java.util.Date;
 
 import javax.swing.JButton;
 import javax.swing.JDialog;
+import javax.swing.JFormattedTextField;
 import javax.swing.JLabel;
 import javax.swing.JOptionPane;
 import javax.swing.JPanel;
@@ -15,6 +17,7 @@ import javax.swing.JTextField;
 import javax.swing.SpinnerDateModel;
 import javax.swing.border.CompoundBorder;
 import javax.swing.border.EmptyBorder;
+import javax.swing.text.MaskFormatter;
 import javax.swing.border.LineBorder;
 
 import logico.Altice;
@@ -27,9 +30,9 @@ public class RegCliente extends JDialog {
 
 	private final JPanel contentPanel = new JPanel();
 	private JTextField txtCodigo;
-	private JTextField txtCedula;
+	private JFormattedTextField txtCedula;
 	private JTextField txtNombre;
-	private JTextField txtTelefono;
+	private JFormattedTextField txtTelefono;
 	private JTextField txtCorreo;
 	private JTextField txtDireccion;
 	private JSpinner spnFechaNacimiento;
@@ -73,7 +76,14 @@ public class RegCliente extends JDialog {
 		lblCedula.setBounds(290, 30, 235, 20);
 		contentPanel.add(lblCedula);
 
-		txtCedula = new JTextField();
+		try {
+			MaskFormatter mascaraCedula = new MaskFormatter("###-#######-#");
+			mascaraCedula.setPlaceholderCharacter('_');
+			txtCedula = new JFormattedTextField(mascaraCedula);
+		} catch (ParseException e) {
+			txtCedula = new JFormattedTextField();
+		}
+		txtCedula.setFocusLostBehavior(JFormattedTextField.COMMIT);
 		txtCedula.setBackground(Color.WHITE);
 		txtCedula.setFont(new Font("Arial", Font.PLAIN, 15));
 		txtCedula.setBorder(new CompoundBorder(new LineBorder(new Color(204, 204, 204)), new EmptyBorder(0, 8, 0, 0)));
@@ -96,7 +106,14 @@ public class RegCliente extends JDialog {
 		lblTelefono.setBounds(290, 100, 235, 20);
 		contentPanel.add(lblTelefono);
 
-		txtTelefono = new JTextField();
+		try {
+			MaskFormatter mascaraTelefono = new MaskFormatter("(###) ###-####");
+			mascaraTelefono.setPlaceholderCharacter('_');
+			txtTelefono = new JFormattedTextField(mascaraTelefono);
+		} catch (ParseException e) {
+			txtTelefono = new JFormattedTextField();
+		}
+		txtTelefono.setFocusLostBehavior(JFormattedTextField.COMMIT);
 		txtTelefono.setFont(new Font("Arial", Font.PLAIN, 15));
 		txtTelefono.setBorder(new CompoundBorder(new LineBorder(new Color(204, 204, 204)), new EmptyBorder(0, 8, 0, 0)));
 		txtTelefono.setBounds(290, 125, 235, 35);
@@ -192,14 +209,23 @@ public class RegCliente extends JDialog {
 
 	private void guardar() {
 		String cedula = txtCedula.getText();
-		String nombre = txtNombre.getText();
+		String nombre = formatearNombre(txtNombre.getText());
 		String telefono = txtTelefono.getText();
-		String correo = txtCorreo.getText();
-		String direccion = txtDireccion.getText();
+		String correo = txtCorreo.getText().trim();
+		String direccion = formatearNombre(txtDireccion.getText());
 		Date fechaNacimiento = (Date) spnFechaNacimiento.getValue();
 
-		if(cedula.isEmpty() || nombre.isEmpty() || telefono.isEmpty() || correo.isEmpty() || direccion.isEmpty()) {
+		if(nombre.isEmpty() || correo.isEmpty() || direccion.isEmpty()) {
 			JOptionPane.showMessageDialog(null, "Debe llenar todos los campos.", "Aviso", JOptionPane.WARNING_MESSAGE);
+		}
+		else if(cedula.contains("_") || cedula.trim().isEmpty()) {
+			JOptionPane.showMessageDialog(null, "La c\u00E9dula debe tener los 11 d\u00EDgitos.", "Aviso", JOptionPane.WARNING_MESSAGE);
+		}
+		else if(telefono.contains("_") || telefono.trim().isEmpty()) {
+			JOptionPane.showMessageDialog(null, "El tel\u00E9fono debe tener los 10 d\u00EDgitos.", "Aviso", JOptionPane.WARNING_MESSAGE);
+		}
+		else if(!correo.contains("@") || !correo.contains(".")) {
+			JOptionPane.showMessageDialog(null, "El correo no es v\u00E1lido.", "Aviso", JOptionPane.WARNING_MESSAGE);
 		}
 		else if(miCliente == null) {
 			if(Altice.getInstance().buscarCliente(cedula) != null) {
@@ -222,5 +248,28 @@ public class RegCliente extends JDialog {
 			JOptionPane.showMessageDialog(null, "Cliente modificado correctamente.", "Informaci\u00F3n", JOptionPane.INFORMATION_MESSAGE);
 			dispose();
 		}
+	}
+
+	private String formatearNombre(String texto) {
+		String resultado = "";
+		boolean mayuscula = true;
+		String limpio = texto.trim();
+		for(int i = 0; i < limpio.length(); i++) {
+			String letra = limpio.substring(i, i + 1);
+			if(letra.equals(" ")) {
+				if(!resultado.endsWith(" ")) {
+					resultado += letra;
+				}
+				mayuscula = true;
+			}
+			else if(mayuscula) {
+				resultado += letra.toUpperCase();
+				mayuscula = false;
+			}
+			else {
+				resultado += letra.toLowerCase();
+			}
+		}
+		return resultado;
 	}
 }

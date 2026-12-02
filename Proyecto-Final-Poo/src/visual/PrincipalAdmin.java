@@ -38,6 +38,7 @@ public class PrincipalAdmin extends JFrame {
 	private JButton btnClientes;
 	private JButton btnPlanes;
 	private JButton btnFacturas;
+	private JButton btnReportes;
 	private JButton btnRespaldo;
 	private JButton btnCerrarSesion;
 	private CardLayout cartas;
@@ -121,6 +122,14 @@ public class PrincipalAdmin extends JFrame {
 			}
 		});
 		panelMenu.add(btnFacturas);
+
+		btnReportes = crearBotonMenu("Reportes", 450);
+		btnReportes.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				seleccionarMenu(btnReportes, "Reportes");
+			}
+		});
+		panelMenu.add(btnReportes);
 
 		btnRespaldo = new JButton("Respaldar datos");
 		btnRespaldo.addMouseListener(new MouseAdapter() {
@@ -230,6 +239,7 @@ public class PrincipalAdmin extends JFrame {
 		panelContenido.add(new PanelClientes(), "Clientes");
 		panelContenido.add(new PanelPlanesServicios(), "Planes");
 		panelContenido.add(new PanelFacturas(), "Facturas");
+		panelContenido.add(new PanelReportes(), "Reportes");
 
 		seleccionarMenu(btnInicio, "Inicio");
 	}
@@ -289,6 +299,7 @@ public class PrincipalAdmin extends JFrame {
 		pintarNormal(btnClientes);
 		pintarNormal(btnPlanes);
 		pintarNormal(btnFacturas);
+		pintarNormal(btnReportes);
 		elegido.setBorderPainted(true);
 		elegido.setBackground(new Color(42, 42, 42));
 		elegido.setBorder(new CompoundBorder(new MatteBorder(0, 4, 0, 0, Color.WHITE), new EmptyBorder(0, 31, 0, 0)));

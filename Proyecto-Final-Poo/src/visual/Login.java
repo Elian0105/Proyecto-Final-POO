@@ -60,7 +60,7 @@ public class Login extends JFrame {
 			Altice.setGeneradorFacturas(entrada.readInt());
 			entrada.close();
 		} catch (FileNotFoundException e) {
-			Administrativo admin = new Administrativo("000-0000000-0", "Administrador", "809-000-0000", "admin@altice.com", "Santiago", new Date(), Altice.generarCodigo("E-", Altice.getGeneradorEmpleado()), "Admin", "Admin", 50000, "Administrador", "Santiago Centro", new Date(), "Administracion", 0);
+			Administrativo admin = new Administrativo("000-0000000-0", "Administrador", "(809) 000-0000", "admin@altice.com", "Santiago", new Date(), Altice.generarCodigo("E-", Altice.getGeneradorEmpleado()), "Admin", "Admin", 50000, "Administrador", "Santiago Centro", new Date(), "Administracion", 0);
 			Altice.getInstance().registrarEmpleado(admin);
 			guardarDatos();
 		} catch (IOException | ClassNotFoundException e) {

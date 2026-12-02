@@ -5,16 +5,18 @@ import java.awt.Color;
 import java.awt.Component;
 import java.awt.Dimension;
 import java.awt.Font;
+import java.text.ParseException;
 
 import javax.swing.JButton;
+import javax.swing.JFormattedTextField;
 import javax.swing.JLabel;
 import javax.swing.JOptionPane;
 import javax.swing.JScrollPane;
 import javax.swing.JTable;
-import javax.swing.JTextField;
 import javax.swing.ListSelectionModel;
 import javax.swing.border.CompoundBorder;
 import javax.swing.border.EmptyBorder;
+import javax.swing.text.MaskFormatter;
 import javax.swing.border.LineBorder;
 import javax.swing.table.DefaultTableCellRenderer;
 import javax.swing.table.DefaultTableModel;
@@ -29,7 +31,7 @@ import java.awt.event.ActionEvent;
 
 public class PanelClientes extends JPanel {
 	private JTable table;
-	private JTextField txtBuscar;
+	private JFormattedTextField txtBuscar;
 	private JButton btnBuscar;
 	private JButton btnRegistrar;
 	private JButton btnModificar;
@@ -53,7 +55,14 @@ public class PanelClientes extends JPanel {
 		lblSubtitulo.setBounds(30, 70, 650, 25);
 		add(lblSubtitulo);
 
-		txtBuscar = new JTextField();
+		try {
+			MaskFormatter mascaraCedula = new MaskFormatter("###-#######-#");
+			mascaraCedula.setPlaceholderCharacter('_');
+			txtBuscar = new JFormattedTextField(mascaraCedula);
+		} catch (ParseException e) {
+			txtBuscar = new JFormattedTextField();
+		}
+		txtBuscar.setFocusLostBehavior(JFormattedTextField.COMMIT);
 		txtBuscar.setToolTipText("Buscar por c\u00E9dula");
 		txtBuscar.setFont(new Font("Arial", Font.PLAIN, 15));
 		txtBuscar.setBorder(new CompoundBorder(new LineBorder(new Color(204, 204, 204)), new EmptyBorder(0, 10, 0, 0)));
@@ -64,8 +73,11 @@ public class PanelClientes extends JPanel {
 		btnBuscar.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
 				String cedula = txtBuscar.getText();
-				if(cedula.isEmpty()) {
+				if(cedula.replace("_", "").replace("-", "").trim().isEmpty()) {
 					cargarClientes();
+				}
+				else if(cedula.contains("_")) {
+					JOptionPane.showMessageDialog(null, "Escriba la c\u00E9dula completa.", "Aviso", JOptionPane.WARNING_MESSAGE);
 				}
 				else {
 					Cliente cli = Altice.getInstance().buscarCliente(cedula);
@@ -250,7 +262,7 @@ public class PanelClientes extends JPanel {
 		if(cli.isEstado()) {
 			estado = "Activo";
 		}
-		Object[] fila = {cli.getCodigo(), cli.getCedula(), cli.getNombre(), cli.getTelefono(), cli.facturasPendiente(), "RD$" + cli.getDeuda(), estado};
+		Object[] fila = {cli.getCodigo(), cli.getCedula(), cli.getNombre(), cli.getTelefono(), cli.facturasPendiente(), "RD$" + cli.calcularDeudaPendiente(), estado};
 		modelo.addRow(fila);
 	}
 
