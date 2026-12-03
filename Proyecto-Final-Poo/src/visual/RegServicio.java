@@ -107,6 +107,7 @@ public class RegServicio extends JDialog {
 		}
 		
 		cmbTipoServicio = new JComboBox();
+		cmbTipoServicio.setBackground(Color.WHITE);
 		cmbTipoServicio.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
 				
@@ -153,6 +154,7 @@ public class RegServicio extends JDialog {
 		contentPanel.add(lblNewLabel_3);
 		
 		txtNombre = new JTextField();
+		txtNombre.setBackground(Color.WHITE);
 		txtNombre.setFont(new Font("Arial", Font.PLAIN, 15));
 		txtNombre.setBounds(30, 230, 580, 35);
 		contentPanel.add(txtNombre);
@@ -168,6 +170,7 @@ public class RegServicio extends JDialog {
 		contentPanel.add(scrollPane);
 		
 		txtDescripcion = new JTextArea();
+		txtDescripcion.setBackground(Color.WHITE);
 		txtDescripcion.setFont(new Font("Arial", Font.PLAIN, 15));
 		scrollPane.setViewportView(txtDescripcion);
 		
@@ -192,6 +195,7 @@ public class RegServicio extends JDialog {
 		panelTelevision.add(lblNewLabel_10);
 		
 		txtCantidadCanales = new JTextField();
+		txtCantidadCanales.setBackground(Color.WHITE);
 		txtCantidadCanales.setFont(new Font("Arial", Font.PLAIN, 15));
 		txtCantidadCanales.setBounds(10, 45, 260, 35);
 		panelTelevision.add(txtCantidadCanales);
@@ -203,6 +207,7 @@ public class RegServicio extends JDialog {
 		panelTelevision.add(lblNewLabel_11);
 		
 		txtTipoConexionTV = new JTextField();
+		txtTipoConexionTV.setBackground(Color.WHITE);
 		txtTipoConexionTV.setFont(new Font("Arial", Font.PLAIN, 15));
 		txtTipoConexionTV.setBounds(300, 45, 260, 35);
 		panelTelevision.add(txtTipoConexionTV);
@@ -214,6 +219,7 @@ public class RegServicio extends JDialog {
 		panelTelevision.add(lblNewLabel_12);
 		
 		txtCanalesHD = new JTextField();
+		txtCanalesHD.setBackground(Color.WHITE);
 		txtCanalesHD.setFont(new Font("Arial", Font.PLAIN, 15));
 		txtCanalesHD.setBounds(10, 140, 260, 35);
 		panelTelevision.add(txtCanalesHD);
@@ -230,6 +236,7 @@ public class RegServicio extends JDialog {
 		panelTelefonia.add(lblNewLabel_13);
 		
 		txtMinutos = new JTextField();
+		txtMinutos.setBackground(Color.WHITE);
 		txtMinutos.setFont(new Font("Arial", Font.PLAIN, 15));
 		txtMinutos.setBounds(10, 45, 260, 35);
 		panelTelefonia.add(txtMinutos);
@@ -252,6 +259,7 @@ public class RegServicio extends JDialog {
 		panelTelefonia.add(lblNewLabel_15);
 		
 		txtCantidadGB = new JTextField();
+		txtCantidadGB.setBackground(Color.WHITE);
 		txtCantidadGB.setFont(new Font("Arial", Font.PLAIN, 15));
 		txtCantidadGB.setBounds(10, 140, 260, 35);
 		panelTelefonia.add(txtCantidadGB);
@@ -263,6 +271,7 @@ public class RegServicio extends JDialog {
 		panelTelefonia.add(lblNewLabel_16);
 		
 		txtVigenciaDias = new JTextField();
+		txtVigenciaDias.setBackground(Color.WHITE);
 		txtVigenciaDias.setFont(new Font("Arial", Font.PLAIN, 15));
 		txtVigenciaDias.setBounds(300, 140, 260, 35);
 		panelTelefonia.add(txtVigenciaDias);
@@ -293,6 +302,7 @@ public class RegServicio extends JDialog {
 		panelInternet.add(lblNewLabel_7);
 		
 		txtTipoInternet = new JTextField();
+		txtTipoInternet.setBackground(Color.WHITE);
 		txtTipoInternet.setForeground(Color.BLACK);
 		txtTipoInternet.setFont(new Font("Arial", Font.PLAIN, 15));
 		txtTipoInternet.setBounds(10, 45, 260, 35);
@@ -305,6 +315,7 @@ public class RegServicio extends JDialog {
 		panelInternet.add(lblNewLabel_8);
 		
 		txtVelocidadBajada = new JTextField();
+		txtVelocidadBajada.setBackground(Color.WHITE);
 		txtVelocidadBajada.setForeground(Color.BLACK);
 		txtVelocidadBajada.setFont(new Font("Arial", Font.PLAIN, 15));
 		txtVelocidadBajada.setBounds(10, 140, 260, 35);
@@ -323,6 +334,7 @@ public class RegServicio extends JDialog {
 		contentPanel.add(lblNewLabel_9);
 		
 		txtPrecio = new JTextField();
+		txtPrecio.setBackground(Color.WHITE);
 		txtPrecio.setFont(new Font("Arial", Font.PLAIN, 15));
 		txtPrecio.setBounds(30, 435, 260, 35);
 		contentPanel.add(txtPrecio);

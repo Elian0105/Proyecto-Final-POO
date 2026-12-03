@@ -7,7 +7,12 @@ import javax.swing.JButton;
 import javax.swing.JDialog;
 import javax.swing.JPanel;
 import javax.swing.border.EmptyBorder;
+import javax.swing.border.LineBorder;
+
 import java.awt.Color;
+import java.awt.Component;
+import java.awt.Dimension;
+
 import javax.swing.JLabel;
 import javax.swing.JOptionPane;
 import javax.swing.JSeparator;
@@ -18,6 +23,7 @@ import javax.swing.JTextArea;
 import javax.swing.JSpinner;
 import javax.swing.SpinnerNumberModel;
 import javax.swing.JTable;
+import javax.swing.table.DefaultTableCellRenderer;
 import javax.swing.table.DefaultTableModel;
 import javax.swing.table.JTableHeader;
 
@@ -95,6 +101,7 @@ public class RegPlan extends JDialog {
 		}
 		
 		txtNombre = new JTextField();
+		txtNombre.setBackground(Color.WHITE);
 		txtNombre.setFont(new Font("Arial", Font.PLAIN, 15));
 		txtNombre.setBounds(30, 150, 580, 35);
 		contentPanel.add(txtNombre);
@@ -110,6 +117,7 @@ public class RegPlan extends JDialog {
 		contentPanel.add(scrollPane);
 		
 		txtDescripcion = new JTextArea();
+		txtDescripcion.setBackground(Color.WHITE);
 		txtDescripcion.setFont(new Font("Arial", Font.PLAIN, 15));
 		scrollPane.setViewportView(txtDescripcion);
 		
@@ -119,6 +127,7 @@ public class RegPlan extends JDialog {
 		contentPanel.add(lblNewLabel_4);
 		
 		txtDescuento = new JTextField();
+		txtDescuento.setBackground(Color.WHITE);
 		txtDescuento.setFont(new Font("Arial", Font.PLAIN, 15));
 		txtDescuento.setBounds(30, 350, 260, 35);
 		contentPanel.add(txtDescuento);
@@ -130,6 +139,7 @@ public class RegPlan extends JDialog {
 		contentPanel.add(lblNewLabel_5);
 		
 		spinner = new JSpinner();
+		spinner.setBackground(Color.WHITE);
 		spinner.setModel(new SpinnerNumberModel(12, 1, 120, 1));
 		spinner.setFont(new Font("Arial", Font.PLAIN, 15));
 		spinner.setBounds(320, 350, 290, 35);
@@ -146,6 +156,7 @@ public class RegPlan extends JDialog {
 		contentPanel.add(scrollPane_1);
 		
 		table = new JTable();
+		table.setBackground(Color.WHITE);
 		table.setShowVerticalLines(false);
 		table.setFont(new Font("Arial", Font.PLAIN, 15));
 		table.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
@@ -175,6 +186,10 @@ public class RegPlan extends JDialog {
 		table.getColumnModel().getColumn(3).setPreferredWidth(90);
 		
 		table.setRowHeight(30);
+		
+		mostrarTabla(table);
+		scrollPane.getViewport().setBackground(Color.WHITE);
+		scrollPane.setBorder(new LineBorder(new Color(204, 204, 204)));
 		
 		JTableHeader encabezado = table.getTableHeader();
 		
@@ -308,6 +323,43 @@ public class RegPlan extends JDialog {
 		
 		cancelButton.setText("Cerrar");
 		
+	}
+	
+	private void mostrarTabla(JTable tabla)
+	{
+		tabla.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
+		tabla.setFont(new Font("Arial", Font.PLAIN, 15));
+		tabla.setRowHeight(40);
+		tabla.setShowVerticalLines(false);
+		tabla.setIntercellSpacing(new Dimension(0, 1));
+		tabla.setGridColor(new Color(220, 220, 220));
+		tabla.setSelectionBackground(new Color(238, 238, 238));
+		tabla.setSelectionForeground(Color.BLACK);
+		tabla.setFillsViewportHeight(true);
+
+		DefaultTableCellRenderer celdas = new DefaultTableCellRenderer() {
+			public Component getTableCellRendererComponent(JTable table, Object value, boolean isSelected, boolean hasFocus, int row, int column) {
+				super.getTableCellRendererComponent(table, value, isSelected, false, row, column);
+				setBorder(new EmptyBorder(0, 15, 0, 0));
+				return this;
+			}
+		};
+		tabla.setDefaultRenderer(Object.class, celdas);
+
+		JTableHeader encabezado = tabla.getTableHeader();
+		encabezado.setReorderingAllowed(false);
+		encabezado.setPreferredSize(new Dimension(940, 45));
+		DefaultTableCellRenderer renderer = new DefaultTableCellRenderer() {
+			public Component getTableCellRendererComponent(JTable table, Object value, boolean isSelected, boolean hasFocus, int row, int column) {
+				super.getTableCellRendererComponent(table, value, isSelected, hasFocus, row, column);
+				setBackground(Color.BLACK);
+				setForeground(Color.WHITE);
+				setFont(new Font("Arial", Font.BOLD, 15));
+				setBorder(new EmptyBorder(0, 15, 0, 0));
+				return this;
+			}
+		};
+		encabezado.setDefaultRenderer(renderer);
 	}
 
 	private void cargarDatos(Plan plan) {
