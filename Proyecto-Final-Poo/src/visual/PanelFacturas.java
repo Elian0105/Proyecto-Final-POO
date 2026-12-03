@@ -61,7 +61,7 @@ public class PanelFacturas extends JPanel {
 		lblPeriodo.setBounds(670, 25, 300, 35);
 		add(lblPeriodo);
 
-		JLabel lblNewLabel_2 = new JLabel("Genera y administra las facturas");
+		JLabel lblNewLabel_2 = new JLabel("Genera y administra las facturas.");
 		lblNewLabel_2.setForeground(Color.GRAY);
 		lblNewLabel_2.setFont(new Font("Arial", Font.PLAIN, 14));
 		lblNewLabel_2.setBounds(30, 70, 650, 25);

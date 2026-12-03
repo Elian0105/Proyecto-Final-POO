@@ -734,4 +734,38 @@ public class Altice implements Serializable {
 		
 		return true;
 	}
+	
+	public boolean activarServicio(String codigo)
+	{
+		Servicio servicio = buscarServicio(codigo);
+		
+		if(servicio == null || servicio.isEstado())
+		{
+			return false;
+		}
+		
+		servicio.setEstado(true);
+		return true;
+	}
+	
+	public boolean activarPlan(String codigo)
+	{
+		Plan plan = buscarPlan(codigo);
+		
+		if(plan == null || plan.isEstado())
+		{
+			return false;
+		}
+		
+		for(Servicio aux : plan.getServicios())
+		{
+			if(!aux.isEstado())
+			{
+				return false;
+			}
+		}
+		
+		plan.setEstado(true);
+		return true;
+	}
 }

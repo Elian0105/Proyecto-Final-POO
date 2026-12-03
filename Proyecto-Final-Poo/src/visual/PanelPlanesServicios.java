@@ -46,6 +46,7 @@ public class PanelPlanesServicios extends JPanel {
 	private JLabel Titulo;
 	private JLabel lblNewLabel;
 	private JButton btnVerDetalle;
+	private JButton btnActivar;
 
 	public PanelPlanesServicios() {
 		setBackground(Color.WHITE);
@@ -243,7 +244,7 @@ public class PanelPlanesServicios extends JPanel {
 		cmbEstado.setModel(new DefaultComboBoxModel(new String[] {"Todos", "Activos", "Inactivos"}));
 		cmbEstado.setBackground(Color.WHITE);
 		cmbEstado.setFont(new Font("Arial", Font.PLAIN, 15));
-		cmbEstado.setBounds(720, 180, 250, 45);
+		cmbEstado.setBounds(720, 110, 250, 40);
 		cmbEstado.setFocusable(false);
 		add(cmbEstado);
 		
@@ -262,6 +263,22 @@ public class PanelPlanesServicios extends JPanel {
 		btnVerDetalle.setBorder(new LineBorder(Color.black, 2));
 		btnVerDetalle.setBounds(595, 180, 160, 45);
 		add(btnVerDetalle);
+		
+		btnActivar = new JButton("Activar");
+		btnActivar.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				marcarBoton(btnActivar);
+				activarSeleccionado();
+			}
+		});
+		btnActivar.setFont(new Font("Arial", Font.BOLD, 15));
+		btnActivar.setForeground(Color.BLACK);
+		btnActivar.setBackground(Color.WHITE);
+		btnActivar.setFocusPainted(false);
+		btnActivar.setOpaque(true);
+		btnActivar.setBorder(new LineBorder(Color.BLACK, 2));
+		btnActivar.setBounds(770, 180, 140, 45);
+		add(btnActivar);
 		marcarBoton(btnNuevoPlan);
 		cargarPlanes();
 		cargarServicios();
@@ -281,7 +298,7 @@ public class PanelPlanesServicios extends JPanel {
 		
 		if(cmbEstado != null)
 		{
-			cmbEstado.setBounds(width - 280, 180, 250, 45);
+			cmbEstado.setBounds(width - 280, 110, 250, 40);
 		}
 	}
 	
@@ -451,6 +468,8 @@ public class PanelPlanesServicios extends JPanel {
 		btnEliminar.setForeground(Color.BLACK);
 		btnVerDetalle.setBackground(Color.WHITE);
 		btnVerDetalle.setForeground(Color.BLACK);
+		btnActivar.setBackground(Color.WHITE);
+		btnActivar.setForeground(Color.BLACK);
 		elegido.setBackground(Color.BLACK);
 		elegido.setForeground(Color.WHITE);
 	}
@@ -581,5 +600,67 @@ public class PanelPlanesServicios extends JPanel {
 			
 			modelo.addRow(fila);
 		}
+	}
+	
+	private void activarSeleccionado()
+	{
+		if(scrollPlanes.isVisible())
+		{
+			activarPlanSeleccionado();
+		}
+		else
+		{
+			activarServicioSeleccionado();
+		}
+	}
+
+
+	private void activarServicioSeleccionado() {
+		
+		int fila = tableServicios.getSelectedRow();
+		
+		if(fila == -1)
+		{
+			JOptionPane.showMessageDialog(null, "Debe seleccionar un servicio.");
+			return;
+		}
+		
+		String codigo = (String) tableServicios.getValueAt(fila, 0);
+		
+		if(Altice.getInstance().activarServicio(codigo))
+		{
+			JOptionPane.showMessageDialog(null, "Servicio activado correctamente.");
+			cargarServicios();
+		}
+		else
+		{
+			JOptionPane.showMessageDialog(null, "No se pudo activar el servicio");
+		}
+		
+	}
+
+
+	private void activarPlanSeleccionado() {
+		
+		int fila = tablePlanes.getSelectedRow();
+		
+		if(fila == -1)
+		{
+			JOptionPane.showMessageDialog(null, "Debe seleccionar un plan.");
+			return;
+		}
+		
+		String codigo = (String) tablePlanes.getValueAt(fila, 0);
+		
+		if(Altice.getInstance().activarPlan(codigo))
+		{
+			JOptionPane.showMessageDialog(null, "Plan activado correctamente.");
+			cargarPlanes();
+		}
+		else
+		{
+			JOptionPane.showMessageDialog(null, "No se pudo activar el plan. Verifique su estado y sus servicios.");
+		}
+		
 	}
 }
