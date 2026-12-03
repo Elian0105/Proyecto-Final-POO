@@ -82,6 +82,11 @@ public class PanelContratarPlan extends JPanel {
 		lblVendedor.setBounds(670, 25, 300, 35);
 		add(lblVendedor);
 		
+		if(Altice.getLoginUser() != null)
+		{
+			lblVendedor.setText("Vendedor: " + Altice.getLoginUser().getNombre());
+		}
+		
 		JLabel lblNewLabel_2 = new JLabel("Consulta los planes disponibles y registra contratos para los clientes.");
 		lblNewLabel_2.setForeground(Color.GRAY);
 		lblNewLabel_2.setFont(new Font("Arial", Font.PLAIN, 14));

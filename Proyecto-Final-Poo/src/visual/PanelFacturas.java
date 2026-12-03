@@ -43,6 +43,7 @@ public class PanelFacturas extends JPanel {
 	private JLabel lblPeriodo;
 	private JSeparator separator;
 	private JComboBox cmbEstado;
+	private JButton btnVerDetalle;
 	public PanelFacturas() {
 		setBackground(Color.WHITE);
 		setLayout(null);
@@ -129,8 +130,6 @@ public class PanelFacturas extends JPanel {
 		table.getColumnModel().getColumn(4).setPreferredWidth(190);
 		darEstiloTabla(table);
 		scrollPane.setViewportView(table);
-
-		marcarBoton(btnGenerarFacturas);
 		
 		txtBuscar = new JTextField();
 		txtBuscar.setBackground(Color.WHITE);
@@ -168,6 +167,23 @@ public class PanelFacturas extends JPanel {
 		cmbEstado.setBounds(720, 195, 250, 45);
 		cmbEstado.setFocusable(false);
 		add(cmbEstado);
+		
+		btnVerDetalle = new JButton("Ver detalle");
+		btnVerDetalle.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				marcarBoton(btnVerDetalle);
+				verDetalleFactura();
+			}
+		});
+		btnVerDetalle.setForeground(Color.BLACK);
+		btnVerDetalle.setBackground(Color.WHITE);
+		btnVerDetalle.setFont(new Font("Arial", Font.BOLD, 15));
+		btnVerDetalle.setBounds(440, 195, 160, 45);
+		btnVerDetalle.setBorder(new LineBorder(Color.BLACK, 2));
+		btnVerDetalle.setFocusable(false);
+		btnVerDetalle.setOpaque(true);
+		add(btnVerDetalle);
+		marcarBoton(btnGenerarFacturas);
 		mostrarPeriodo();
 		cargarFacturas();
 	}
@@ -193,11 +209,34 @@ public class PanelFacturas extends JPanel {
 		scrollPane.setBounds(30, 260, width - 60, height - 280);
 	}
 	
+	private void verDetalleFactura()
+	{
+		int fila = table.getSelectedRow();
+		
+		if(fila == -1)
+		{
+			JOptionPane.showMessageDialog(null, "Debe seleccionar una factura.");
+			return;
+		}
+		
+		String id = (String) table.getValueAt(fila, 0);
+		
+		Factura factura = Altice.getInstance().buscarFactura(id);
+		
+		if(factura != null)
+		{
+			DetalleFactura ventana = new DetalleFactura(factura);
+			ventana.setModal(true);
+			ventana.setVisible(true);
+		}
+	}
 	private void marcarBoton(JButton elegido) {
 		btnGenerarFacturas.setBackground(Color.WHITE);
 		btnGenerarFacturas.setForeground(Color.BLACK);
 		btnPagarFactura.setBackground(Color.WHITE);
 		btnPagarFactura.setForeground(Color.BLACK);
+		btnVerDetalle.setBackground(Color.WHITE);
+		btnVerDetalle.setForeground(Color.BLACK);
 		elegido.setBackground(Color.BLACK);
 		elegido.setForeground(Color.WHITE);
 	}

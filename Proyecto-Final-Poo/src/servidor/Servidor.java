@@ -11,22 +11,19 @@ import java.util.Date;
 
 public class Servidor extends Thread{
 
-	public static void main(String[] args)
+	private ServerSocket servidor;
+	
+	public Servidor() throws IOException
 	{
-		Servidor servidor = new Servidor();
-		servidor.start();
+		servidor = new ServerSocket(7000);
 	}
 	@Override
 	public void run()
 	{	
 		try
 		{
-			ServerSocket servidor = new ServerSocket(7000);
-			
 			System.out.println("Servidor iniciado correctamente.");
 			
-			while(true)
-			{	
 				System.out.println("Esperando cliente...");
 				
 				Socket info = servidor.accept();
@@ -49,9 +46,9 @@ public class Servidor extends Thread{
 				entrada.close();
 				salida.close();
 				info.close();
+				servidor.close();
 				
 				System.out.println("Respaldo guardado: " + archivo);
-			}
 		}
 		catch(IOException e)
 		{

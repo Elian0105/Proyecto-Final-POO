@@ -11,6 +11,7 @@ import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
 import java.awt.event.WindowAdapter;
 import java.awt.event.WindowEvent;
+import java.io.IOException;
 
 import javax.swing.ImageIcon;
 import javax.swing.JButton;
@@ -27,6 +28,7 @@ import javax.swing.border.MatteBorder;
 import cliente.ClienteRespaldo;
 import logico.Altice;
 import logico.Empleado;
+import servidor.Servidor;
 
 public class PrincipalAdmin extends JFrame {
 
@@ -147,12 +149,23 @@ public class PrincipalAdmin extends JFrame {
 		btnRespaldo.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
 				Login.guardarDatos();
+				
+				try
+				{
+					Servidor servidor = new Servidor();
+					servidor.start();
 				if(ClienteRespaldo.enviarRespaldo()) {
 					JOptionPane.showMessageDialog(null, "Archivo de respaldo enviado correctamente.", "Respaldo", JOptionPane.INFORMATION_MESSAGE);
 				}
-				else {
+				else 
+				{
 					JOptionPane.showMessageDialog(null, "Error al enviar el respaldo. Verifique que el servidor est\u00E9 encendido.", "Respaldo", JOptionPane.ERROR_MESSAGE);
 				}
+			}catch(IOException s)
+			{
+				JOptionPane.showMessageDialog(null, "Error al iniciar el servidor.");
+			}
+			
 			}
 		});
 		btnRespaldo.setHorizontalAlignment(SwingConstants.LEFT);

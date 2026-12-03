@@ -43,9 +43,6 @@ public class Login extends JFrame {
 
 	public static void main(String[] args) {
 		
-		Servidor servidor = new Servidor();
-		servidor.start();
-		
 		try {
 			FileInputStream archivo = new FileInputStream("altice.dat");
 			ObjectInputStream entrada = new ObjectInputStream(archivo);

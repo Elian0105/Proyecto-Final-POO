@@ -374,6 +374,7 @@ public class RegServicio extends JDialog {
 						if(precio <= 0)
 						{
 							JOptionPane.showMessageDialog(null, "El precio debe ser un número mayor que cero.");
+							return;
 						}
 						
 						boolean registrado = false;
@@ -552,5 +553,12 @@ public class RegServicio extends JDialog {
 		
 		btnRegistrarServicio.setEnabled(false);
 		btnRegistrarServicio.setVisible(false);
+		
+		txtCanalesHD.setEditable(false);
+		txtMinutos.setEditable(false);
+		txtCantidadGB.setEditable(false);
+		chkLLamadasIlimitadas.setEnabled(false);
+		
+		btnCancelar.setText("Cerrar");
 	}
 }
