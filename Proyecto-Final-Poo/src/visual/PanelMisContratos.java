@@ -240,6 +240,11 @@ public class PanelMisContratos extends JPanel {
 		}
 	}
 	
+	public void actualizar()
+	{
+		cargarContratos();
+	}
+	
 	private void cargarContratos() {
 		DefaultTableModel modelo = (DefaultTableModel) table.getModel();
 

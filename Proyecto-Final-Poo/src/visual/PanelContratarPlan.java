@@ -343,6 +343,11 @@ public class PanelContratarPlan extends JPanel {
 		cargarPlanes();
 	}
 	
+	public void actualizar()
+	{
+		cargarPlanes();
+	}
+	
 	private void cargarPlanes()
 	{
 	    DefaultTableModel modelo = (DefaultTableModel) table.getModel();

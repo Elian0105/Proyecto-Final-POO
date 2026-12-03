@@ -285,6 +285,11 @@ public class PanelFacturas extends JPanel {
 		lblPeriodo.setText("Período actual: " + periodo);
 	}
 	
+	public void actualizar()
+	{
+		cargarFacturas();
+	}
+	
 	private void cargarFacturas()
 	{
 		DefaultTableModel modelo = (DefaultTableModel) table.getModel();

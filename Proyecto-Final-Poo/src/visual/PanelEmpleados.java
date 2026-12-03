@@ -6,7 +6,9 @@ import java.awt.Component;
 import java.awt.Dimension;
 import java.awt.Font;
 
+import javax.swing.DefaultComboBoxModel;
 import javax.swing.JButton;
+import javax.swing.JComboBox;
 import javax.swing.JLabel;
 import javax.swing.JOptionPane;
 import javax.swing.JScrollPane;
@@ -37,6 +39,7 @@ public class PanelEmpleados extends JPanel {
 	private JButton btnDesactivar;
 	private JButton btnActivar;
 	private JScrollPane scrollPane;
+	private JComboBox<String> cmbFiltro;
 
 	public PanelEmpleados() {
 		setBackground(Color.WHITE);
@@ -57,13 +60,32 @@ public class PanelEmpleados extends JPanel {
 		txtBuscar.setToolTipText("Buscar por ID o nombre");
 		txtBuscar.setFont(new Font("Arial", Font.PLAIN, 15));
 		txtBuscar.setBorder(new CompoundBorder(new LineBorder(new Color(204, 204, 204)), new EmptyBorder(0, 10, 0, 0)));
-		txtBuscar.setBounds(30, 110, 800, 45);
+		txtBuscar.setBounds(30, 110, 520, 45);
 		add(txtBuscar);
+
+		cmbFiltro = new JComboBox<String>();
+		cmbFiltro.setModel(new DefaultComboBoxModel<String>(new String[] {"Todos", "Activos", "Inactivos", "Administrativos", "Comerciales"}));
+		cmbFiltro.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				cargarEmpleados();
+			}
+		});
+		cmbFiltro.setToolTipText("Filtrar empleados");
+		cmbFiltro.setBackground(Color.WHITE);
+		cmbFiltro.setFont(new Font("Arial", Font.PLAIN, 15));
+		cmbFiltro.setFocusable(false);
+		cmbFiltro.setBounds(565, 110, 265, 45);
+		add(cmbFiltro);
 
 		btnBuscar = new JButton("Buscar");
 		btnBuscar.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				buscarEmpleados(txtBuscar.getText());
+				cargarEmpleados();
+				if(table.getRowCount() == 0) {
+					JOptionPane.showMessageDialog(null, "No se encontraron empleados.", "Aviso", JOptionPane.WARNING_MESSAGE);
+					txtBuscar.setText("");
+					cargarEmpleados();
+				}
 			}
 		});
 		btnBuscar.setFont(new Font("Arial", Font.BOLD, 15));
@@ -202,33 +224,46 @@ public class PanelEmpleados extends JPanel {
 	@Override
 	public void setBounds(int x, int y, int width, int height) {
 		super.setBounds(x, y, width, height);
-		txtBuscar.setBounds(30, 110, width - 200, 45);
+		txtBuscar.setBounds(30, 110, width - 480, 45);
+		cmbFiltro.setBounds(width - 435, 110, 265, 45);
 		btnBuscar.setBounds(width - 155, 110, 125, 45);
 		scrollPane.setBounds(30, 235, width - 60, height - 255);
+	}
+
+	public void actualizar() {
+		cargarEmpleados();
 	}
 
 	private void cargarEmpleados() {
 		DefaultTableModel modelo = (DefaultTableModel) table.getModel();
 		modelo.setRowCount(0);
-		for(int i = 0; i < Altice.getInstance().getMisEmpleados().size(); i++) {
-			agregarFila(Altice.getInstance().getMisEmpleados().get(i));
-		}
-	}
-
-	private void buscarEmpleados(String texto) {
-		DefaultTableModel modelo = (DefaultTableModel) table.getModel();
-		modelo.setRowCount(0);
+		String texto = txtBuscar.getText().trim();
 		String buscado = texto.toLowerCase();
 		for(int i = 0; i < Altice.getInstance().getMisEmpleados().size(); i++) {
 			Empleado emp = Altice.getInstance().getMisEmpleados().get(i);
-			if(texto.isEmpty() || emp.getIdEmpleado().equalsIgnoreCase(texto) || emp.getNombre().toLowerCase().contains(buscado)) {
+			boolean coincide = texto.isEmpty() || emp.getIdEmpleado().equalsIgnoreCase(texto) || emp.getNombre().toLowerCase().contains(buscado);
+			if(coincide && cumpleFiltro(emp)) {
 				agregarFila(emp);
 			}
 		}
-		if(modelo.getRowCount() == 0) {
-			JOptionPane.showMessageDialog(null, "No se encontraron empleados.", "Aviso", JOptionPane.WARNING_MESSAGE);
-			cargarEmpleados();
+	}
+
+	private boolean cumpleFiltro(Empleado emp) {
+		boolean cumple = true;
+		int filtro = cmbFiltro.getSelectedIndex();
+		if(filtro == 1) {
+			cumple = emp.isEstado();
 		}
+		else if(filtro == 2) {
+			cumple = !emp.isEstado();
+		}
+		else if(filtro == 3) {
+			cumple = emp instanceof Administrativo;
+		}
+		else if(filtro == 4) {
+			cumple = emp instanceof Comercial;
+		}
+		return cumple;
 	}
 
 	private void agregarFila(Empleado emp) {

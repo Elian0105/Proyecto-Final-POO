@@ -154,6 +154,10 @@ public class PanelPagarFactura extends JPanel {
 		btnPagar.setBounds(width - 230, height - 70, 200, 45);
 	}
 
+	public void actualizar() {
+		cargarFacturas();
+	}
+
 	private void cargarFacturas() {
 		DefaultTableModel modelo = (DefaultTableModel) table.getModel();
 		modelo.setRowCount(0);

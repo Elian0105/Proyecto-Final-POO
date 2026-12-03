@@ -7,7 +7,9 @@ import java.awt.Dimension;
 import java.awt.Font;
 import java.text.ParseException;
 
+import javax.swing.DefaultComboBoxModel;
 import javax.swing.JButton;
+import javax.swing.JComboBox;
 import javax.swing.JFormattedTextField;
 import javax.swing.JLabel;
 import javax.swing.JOptionPane;
@@ -39,6 +41,7 @@ public class PanelClientes extends JPanel {
 	private JButton btnActivar;
 	private JButton btnVerContratos;
 	private JScrollPane scrollPane;
+	private JComboBox<String> cmbFiltro;
 
 	public PanelClientes() {
 		setBackground(Color.WHITE);
@@ -66,8 +69,22 @@ public class PanelClientes extends JPanel {
 		txtBuscar.setToolTipText("Buscar por c\u00E9dula");
 		txtBuscar.setFont(new Font("Arial", Font.PLAIN, 15));
 		txtBuscar.setBorder(new CompoundBorder(new LineBorder(new Color(204, 204, 204)), new EmptyBorder(0, 10, 0, 0)));
-		txtBuscar.setBounds(30, 110, 800, 45);
+		txtBuscar.setBounds(30, 110, 520, 45);
 		add(txtBuscar);
+
+		cmbFiltro = new JComboBox<String>();
+		cmbFiltro.setModel(new DefaultComboBoxModel<String>(new String[] {"Todos", "Activos", "Inactivos", "Con deuda pendiente"}));
+		cmbFiltro.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				cargarClientes();
+			}
+		});
+		cmbFiltro.setToolTipText("Filtrar clientes");
+		cmbFiltro.setBackground(Color.WHITE);
+		cmbFiltro.setFont(new Font("Arial", Font.PLAIN, 15));
+		cmbFiltro.setFocusable(false);
+		cmbFiltro.setBounds(565, 110, 265, 45);
+		add(cmbFiltro);
 
 		btnBuscar = new JButton("Buscar");
 		btnBuscar.addActionListener(new ActionListener() {
@@ -79,16 +96,15 @@ public class PanelClientes extends JPanel {
 				else if(cedula.contains("_")) {
 					JOptionPane.showMessageDialog(null, "Escriba la c\u00E9dula completa.", "Aviso", JOptionPane.WARNING_MESSAGE);
 				}
+				else if(Altice.getInstance().buscarCliente(cedula) == null) {
+					JOptionPane.showMessageDialog(null, "No existe un cliente con esa c\u00E9dula.", "Aviso", JOptionPane.WARNING_MESSAGE);
+					txtBuscar.setValue(null);
+					cargarClientes();
+				}
 				else {
-					Cliente cli = Altice.getInstance().buscarCliente(cedula);
-					if(cli == null) {
-						JOptionPane.showMessageDialog(null, "No existe un cliente con esa c\u00E9dula.", "Aviso", JOptionPane.WARNING_MESSAGE);
-						cargarClientes();
-					}
-					else {
-						DefaultTableModel modelo = (DefaultTableModel) table.getModel();
-						modelo.setRowCount(0);
-						agregarFila(cli);
+					cargarClientes();
+					if(table.getRowCount() == 0) {
+						JOptionPane.showMessageDialog(null, "El cliente existe, pero no cumple con el filtro seleccionado.", "Aviso", JOptionPane.WARNING_MESSAGE);
 					}
 				}
 			}
@@ -243,17 +259,46 @@ public class PanelClientes extends JPanel {
 	@Override
 	public void setBounds(int x, int y, int width, int height) {
 		super.setBounds(x, y, width, height);
-		txtBuscar.setBounds(30, 110, width - 200, 45);
+		txtBuscar.setBounds(30, 110, width - 480, 45);
+		cmbFiltro.setBounds(width - 435, 110, 265, 45);
 		btnBuscar.setBounds(width - 155, 110, 125, 45);
 		scrollPane.setBounds(30, 235, width - 60, height - 255);
+	}
+
+	public void actualizar() {
+		cargarClientes();
 	}
 
 	private void cargarClientes() {
 		DefaultTableModel modelo = (DefaultTableModel) table.getModel();
 		modelo.setRowCount(0);
+		String cedula = txtBuscar.getText();
+		boolean vacia = cedula.replace("_", "").replace("-", "").trim().isEmpty();
+		boolean buscarCedula = !vacia && !cedula.contains("_");
 		for(int i = 0; i < Altice.getInstance().getMisClientes().size(); i++) {
-			agregarFila(Altice.getInstance().getMisClientes().get(i));
+			Cliente cli = Altice.getInstance().getMisClientes().get(i);
+			if(buscarCedula && !cli.getCedula().equals(cedula)) {
+				continue;
+			}
+			if(cumpleFiltro(cli)) {
+				agregarFila(cli);
+			}
 		}
+	}
+
+	private boolean cumpleFiltro(Cliente cli) {
+		boolean cumple = true;
+		int filtro = cmbFiltro.getSelectedIndex();
+		if(filtro == 1) {
+			cumple = cli.isEstado();
+		}
+		else if(filtro == 2) {
+			cumple = !cli.isEstado();
+		}
+		else if(filtro == 3) {
+			cumple = cli.facturasPendiente() > 0;
+		}
+		return cumple;
 	}
 
 	private void agregarFila(Cliente cli) {

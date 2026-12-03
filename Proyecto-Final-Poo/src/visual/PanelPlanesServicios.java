@@ -491,6 +491,12 @@ public class PanelPlanesServicios extends JPanel {
 		encabezado.setDefaultRenderer(renderer);
 	}
 	
+	public void actualizar()
+	{
+		cargarPlanes();
+		cargarServicios();
+	}
+	
 	private void cargarPlanes()
 	{
 		DefaultTableModel modelo = (DefaultTableModel) tablePlanes.getModel();

@@ -97,9 +97,7 @@ public class PrincipalComercial extends JFrame {
 		btnClientes = crearBotonMenu("Clientes", 210);
 		btnClientes.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				panelContenido.remove(panelClientes);
-				panelClientes = new PanelClientes();
-				panelContenido.add(panelClientes, "Clientes");
+				panelClientes.actualizar();
 				seleccionarMenu(btnClientes, "Clientes");
 			}
 		});
@@ -108,9 +106,7 @@ public class PrincipalComercial extends JFrame {
 		btnContratarPlan = crearBotonMenu("Contratar plan", 270);
 		btnContratarPlan.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				panelContenido.remove(panelContratarPlan);
-				panelContratarPlan = new PanelContratarPlan();
-				panelContenido.add(panelContratarPlan, "ContratarPlan");
+				panelContratarPlan.actualizar();
 				seleccionarMenu(btnContratarPlan, "ContratarPlan");
 			}
 		});
@@ -119,9 +115,7 @@ public class PrincipalComercial extends JFrame {
 		btnMisContratos = crearBotonMenu("Mis contratos", 330);
 		btnMisContratos.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				panelContenido.remove(panelMisContratos);
-				panelMisContratos = new PanelMisContratos();
-				panelContenido.add(panelMisContratos, "MisContratos");
+				panelMisContratos.actualizar();
 				seleccionarMenu(btnMisContratos, "MisContratos");
 			}
 		});

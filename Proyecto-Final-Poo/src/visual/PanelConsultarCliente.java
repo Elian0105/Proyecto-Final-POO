@@ -45,6 +45,7 @@ public class PanelConsultarCliente extends JPanel {
 	private JLabel lblDeuda;
 	private JTable table;
 	private JScrollPane scrollPane;
+	private Cliente clienteActual;
 
 	public PanelConsultarCliente() {
 		setBackground(Color.WHITE);
@@ -174,7 +175,14 @@ public class PanelConsultarCliente extends JPanel {
 		return lblValor;
 	}
 
+	public void actualizar() {
+		if(clienteActual != null) {
+			mostrarCliente(clienteActual);
+		}
+	}
+
 	private void mostrarCliente(Cliente cli) {
+		clienteActual = cli;
 		lblNombre.setText(cli.getNombre());
 		lblCodigo.setText(cli.getCodigo());
 		lblTelefono.setText(cli.getTelefono());
@@ -201,6 +209,7 @@ public class PanelConsultarCliente extends JPanel {
 	}
 
 	private void limpiar() {
+		clienteActual = null;
 		lblNombre.setText("-");
 		lblCodigo.setText("-");
 		lblTelefono.setText("-");

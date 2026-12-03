@@ -39,6 +39,8 @@ public class PrincipalEmpleado extends JFrame {
 	private JLabel lblClientesActivos;
 	private JLabel lblFacturasPendientes;
 	private JLabel lblPeriodo;
+	private PanelConsultarCliente panelConsultarCliente;
+	private PanelPagarFactura panelPagarFactura;
 
 	public PrincipalEmpleado() {
 		setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
@@ -92,6 +94,7 @@ public class PrincipalEmpleado extends JFrame {
 		btnConsultarCliente = crearBotonMenu("Consultar cliente", 210);
 		btnConsultarCliente.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
+				panelConsultarCliente.actualizar();
 				seleccionarMenu(btnConsultarCliente, "ConsultarCliente");
 			}
 		});
@@ -100,6 +103,7 @@ public class PrincipalEmpleado extends JFrame {
 		btnPagarFactura = crearBotonMenu("Pagar factura", 270);
 		btnPagarFactura.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
+				panelPagarFactura.actualizar();
 				seleccionarMenu(btnPagarFactura, "PagarFactura");
 			}
 		});
@@ -179,8 +183,10 @@ public class PrincipalEmpleado extends JFrame {
 		lblExplicacion.setBounds(40, 275, 900, 25);
 		panelInicio.add(lblExplicacion);
 
-		panelContenido.add(new PanelConsultarCliente(), "ConsultarCliente");
-		panelContenido.add(new PanelPagarFactura(), "PagarFactura");
+		panelConsultarCliente = new PanelConsultarCliente();
+		panelContenido.add(panelConsultarCliente, "ConsultarCliente");
+		panelPagarFactura = new PanelPagarFactura();
+		panelContenido.add(panelPagarFactura, "PagarFactura");
 
 		actualizarInicio();
 		seleccionarMenu(btnInicio, "Inicio");

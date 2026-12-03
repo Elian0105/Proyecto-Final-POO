@@ -44,6 +44,13 @@ public class PrincipalAdmin extends JFrame {
 	private JButton btnRespaldo;
 	private JButton btnCerrarSesion;
 	private CardLayout cartas;
+	private JLabel lblCantClientes;
+	private JLabel lblCantContratos;
+	private JLabel lblCantPendientes;
+	private PanelEmpleados panelEmpleados;
+	private PanelClientes panelClientes;
+	private PanelPlanesServicios panelPlanes;
+	private PanelFacturas panelFacturas;
 	private PanelReportes panelReportes;
 
 	public PrincipalAdmin() {
@@ -89,6 +96,7 @@ public class PrincipalAdmin extends JFrame {
 		btnInicio = crearBotonMenu("Inicio", 150);
 		btnInicio.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
+				actualizarInicio();
 				seleccionarMenu(btnInicio, "Inicio");
 			}
 		});
@@ -97,6 +105,7 @@ public class PrincipalAdmin extends JFrame {
 		btnEmpleados = crearBotonMenu("Empleados", 210);
 		btnEmpleados.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
+				panelEmpleados.actualizar();
 				seleccionarMenu(btnEmpleados, "Empleados");
 			}
 		});
@@ -105,6 +114,7 @@ public class PrincipalAdmin extends JFrame {
 		btnClientes = crearBotonMenu("Clientes", 270);
 		btnClientes.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
+				panelClientes.actualizar();
 				seleccionarMenu(btnClientes, "Clientes");
 			}
 		});
@@ -113,6 +123,7 @@ public class PrincipalAdmin extends JFrame {
 		btnPlanes = crearBotonMenu("Planes", 330);
 		btnPlanes.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
+				panelPlanes.actualizar();
 				seleccionarMenu(btnPlanes, "Planes");
 			}
 		});
@@ -121,6 +132,7 @@ public class PrincipalAdmin extends JFrame {
 		btnFacturas = crearBotonMenu("Facturas", 390);
 		btnFacturas.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
+				panelFacturas.actualizar();
 				seleccionarMenu(btnFacturas, "Facturas");
 			}
 		});
@@ -239,25 +251,38 @@ public class PrincipalAdmin extends JFrame {
 			lblDatos.setText(emp.getPuesto() + "  \u00B7  " + emp.getSucursal());
 		}
 
+		lblCantClientes = new JLabel("0");
+		panelInicio.add(crearTarjeta("Clientes", lblCantClientes, 40, 140));
+		lblCantContratos = new JLabel("0");
+		panelInicio.add(crearTarjeta("Contratos", lblCantContratos, 260, 140));
+		lblCantPendientes = new JLabel("0");
+		panelInicio.add(crearTarjeta("Facturas pendientes", lblCantPendientes, 480, 140));
+
+		panelEmpleados = new PanelEmpleados();
+		panelContenido.add(panelEmpleados, "Empleados");
+		panelClientes = new PanelClientes();
+		panelContenido.add(panelClientes, "Clientes");
+		panelPlanes = new PanelPlanesServicios();
+		panelContenido.add(panelPlanes, "Planes");
+		panelFacturas = new PanelFacturas();
+		panelContenido.add(panelFacturas, "Facturas");
+		panelReportes = new PanelReportes();
+		panelContenido.add(panelReportes, "Reportes");
+
+		actualizarInicio();
+		seleccionarMenu(btnInicio, "Inicio");
+	}
+
+	private void actualizarInicio() {
 		int pendientes = 0;
 		for(int i = 0; i < Altice.getInstance().getMisFacturas().size(); i++) {
 			if(!Altice.getInstance().getMisFacturas().get(i).isPagado()) {
 				pendientes++;
 			}
 		}
-
-		panelInicio.add(crearTarjeta("Clientes", "" + Altice.getInstance().getMisClientes().size(), 40, 140));
-		panelInicio.add(crearTarjeta("Contratos", "" + Altice.getInstance().getMisContratos().size(), 260, 140));
-		panelInicio.add(crearTarjeta("Facturas pendientes", "" + pendientes, 480, 140));
-
-		panelContenido.add(new PanelEmpleados(), "Empleados");
-		panelContenido.add(new PanelClientes(), "Clientes");
-		panelContenido.add(new PanelPlanesServicios(), "Planes");
-		panelContenido.add(new PanelFacturas(), "Facturas");
-		panelReportes = new PanelReportes();
-		panelContenido.add(panelReportes, "Reportes");
-
-		seleccionarMenu(btnInicio, "Inicio");
+		lblCantClientes.setText("" + Altice.getInstance().getMisClientes().size());
+		lblCantContratos.setText("" + Altice.getInstance().getMisContratos().size());
+		lblCantPendientes.setText("" + pendientes);
 	}
 
 	private void ajustarVentana() {
@@ -288,7 +313,7 @@ public class PrincipalAdmin extends JFrame {
 		return boton;
 	}
 
-	private JPanel crearTarjeta(String titulo, String valor, int x, int y) {
+	private JPanel crearTarjeta(String titulo, JLabel lblValor, int x, int y) {
 		JPanel tarjeta = new JPanel();
 		tarjeta.setBackground(Color.WHITE);
 		tarjeta.setBorder(new LineBorder(new Color(204, 204, 204)));
@@ -301,7 +326,6 @@ public class PrincipalAdmin extends JFrame {
 		lblTitulo.setBounds(20, 15, 170, 20);
 		tarjeta.add(lblTitulo);
 
-		JLabel lblValor = new JLabel(valor);
 		lblValor.setFont(new Font("Arial", Font.BOLD, 36));
 		lblValor.setBounds(20, 40, 160, 50);
 		tarjeta.add(lblValor);
