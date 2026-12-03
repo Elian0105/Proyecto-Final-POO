@@ -29,6 +29,8 @@ import javax.swing.ListSelectionModel;
 import java.awt.event.ActionListener;
 import java.awt.event.ActionEvent;
 import javax.swing.JSeparator;
+import javax.swing.JComboBox;
+import javax.swing.DefaultComboBoxModel;
 
 public class PanelPlanesServicios extends JPanel {
 	private JTable tablePlanes;
@@ -40,21 +42,25 @@ public class PanelPlanesServicios extends JPanel {
 	private JButton btnEliminar;
 	private JScrollPane scrollPlanes;
 	private JScrollPane scrollServicios;
+	private JComboBox cmbEstado;
+	private JLabel Titulo;
+	private JLabel lblNewLabel;
+	private JButton btnVerDetalle;
 
 	public PanelPlanesServicios() {
 		setBackground(Color.WHITE);
 		setLayout(null);
 
-		JLabel lblNewLabel = new JLabel("Planes y servicios");
-		lblNewLabel.setFont(new Font("Arial", Font.BOLD, 28));
-		lblNewLabel.setBounds(30, 20, 400, 45);
-		add(lblNewLabel);
+		Titulo = new JLabel("Planes y servicios");
+		Titulo.setFont(new Font("Arial", Font.BOLD, 28));
+		Titulo.setBounds(30, 20, 400, 45);
+		add(Titulo);
 
-		JLabel lblNewLabel_1 = new JLabel("Administra los planes y servicios disponibles de Altice.");
-		lblNewLabel_1.setForeground(Color.GRAY);
-		lblNewLabel_1.setFont(new Font("Arial", Font.PLAIN, 14));
-		lblNewLabel_1.setBounds(30, 70, 650, 25);
-		add(lblNewLabel_1);
+		lblNewLabel = new JLabel("Administra los planes y servicios disponibles de Altice.");
+		lblNewLabel.setForeground(Color.GRAY);
+		lblNewLabel.setFont(new Font("Arial", Font.PLAIN, 14));
+		lblNewLabel.setBounds(30, 70, 650, 25);
+		add(lblNewLabel);
 
 		btnPlanes = new JButton("Planes");
 		btnPlanes.addActionListener(new ActionListener() {
@@ -173,14 +179,14 @@ public class PanelPlanesServicios extends JPanel {
 
 		tablePlanes = new JTable();
 		tablePlanes.setModel(new DefaultTableModel(
-				new Object[][] {
-				},
-				new String[] {
-						"C\u00F3digo", "Nombre", "Servicios", "Descuento", "Precio mensual"
-				}
-				) {
+			new Object[][] {
+			},
+			new String[] {
+				"C\u00F3digo", "Nombre", "Servicios", "Descuento", "Precio mensual", "Estado"
+			}
+		) {
 			boolean[] columnEditables = new boolean[] {
-					false, false, false, false, false
+				false, false, false, false, false, false
 			};
 			public boolean isCellEditable(int row, int column) {
 				return columnEditables[column];
@@ -191,6 +197,7 @@ public class PanelPlanesServicios extends JPanel {
 		tablePlanes.getColumnModel().getColumn(2).setPreferredWidth(270);
 		tablePlanes.getColumnModel().getColumn(3).setPreferredWidth(130);
 		tablePlanes.getColumnModel().getColumn(4).setPreferredWidth(170);
+		tablePlanes.getColumnModel().getColumn(5).setPreferredWidth(110);
 		darEstiloTabla(tablePlanes);
 		scrollPlanes.setViewportView(tablePlanes);
 
@@ -201,14 +208,14 @@ public class PanelPlanesServicios extends JPanel {
 
 		tableServicios = new JTable();
 		tableServicios.setModel(new DefaultTableModel(
-				new Object[][] {
-				},
-				new String[] {
-						"C\u00F3digo", "Tipo", "Nombre", "Descripci\u00F3n", "Precio"
-				}
-				) {
+			new Object[][] {
+			},
+			new String[] {
+				"C\u00F3digo", "Tipo", "Nombre", "Descripci\u00F3n", "Precio", "Estado"
+			}
+		) {
 			boolean[] columnEditables = new boolean[] {
-					false, false, false, false, false
+				false, false, false, false, false, false
 			};
 			public boolean isCellEditable(int row, int column) {
 				return columnEditables[column];
@@ -219,10 +226,42 @@ public class PanelPlanesServicios extends JPanel {
 		tableServicios.getColumnModel().getColumn(2).setPreferredWidth(200);
 		tableServicios.getColumnModel().getColumn(3).setPreferredWidth(330);
 		tableServicios.getColumnModel().getColumn(4).setPreferredWidth(130);
+		tableServicios.getColumnModel().getColumn(5).setPreferredWidth(110);
 		darEstiloTabla(tableServicios);
 		scrollServicios.setViewportView(tableServicios);
 
 		mostrarPlanes(true);
+		
+		cmbEstado = new JComboBox();
+		cmbEstado.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				
+				cargarPlanes();
+				cargarServicios();
+			}
+		});
+		cmbEstado.setModel(new DefaultComboBoxModel(new String[] {"Todos", "Activos", "Inactivos"}));
+		cmbEstado.setBackground(Color.WHITE);
+		cmbEstado.setFont(new Font("Arial", Font.PLAIN, 15));
+		cmbEstado.setBounds(720, 110, 250, 40);
+		cmbEstado.setFocusable(false);
+		add(cmbEstado);
+		
+		btnVerDetalle = new JButton("Ver detalle");
+		btnVerDetalle.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				marcarBoton(btnVerDetalle);
+				verDetalle();
+			}
+		});
+		btnVerDetalle.setFont(new Font("Arial", Font.BOLD, 15));
+		btnVerDetalle.setForeground(Color.BLACK);
+		btnVerDetalle.setBackground(Color.WHITE);
+		btnVerDetalle.setFocusPainted(false);
+		btnVerDetalle.setOpaque(true);
+		btnVerDetalle.setBorder(new LineBorder(Color.black, 2));
+		btnVerDetalle.setBounds(595, 180, 160, 45);
+		add(btnVerDetalle);
 		marcarBoton(btnNuevoPlan);
 		cargarPlanes();
 		cargarServicios();
@@ -239,7 +278,48 @@ public class PanelPlanesServicios extends JPanel {
 			if (c instanceof JSeparator) c.setBounds(margin, 157, contentW, 2);
 			if (c == scrollPlanes || c == scrollServicios) c.setBounds(margin, 245, contentW, contentH);
 		}
+		
+		if(cmbEstado != null)
+		{
+			cmbEstado.setBounds(width - 280, 110, 250, 40);
+		}
 	}
+	
+	private void verDetalle()
+	{
+		if(scrollPlanes.isVisible())
+		{
+			verDetallePlan();
+		}
+		else
+		{
+			
+		}
+	}
+
+	private void verDetallePlan() {
+		
+		int fila = tablePlanes.getSelectedRow();
+		
+		if(fila == -1)
+		{
+			JOptionPane.showMessageDialog(null, "Debe seleccionar un plan.");
+			return;
+		}
+		
+		String codigo = (String) tablePlanes.getValueAt(fila, 0);
+		
+		Plan plan = Altice.getInstance().buscarPlan(codigo);
+		
+		if(plan != null)
+		{
+			RegPlan ventana = new RegPlan(plan);
+			ventana.setModal(true);
+			ventana.setVisible(true);
+		}
+		
+	}
+
 
 	private void mostrarPlanes(boolean planes) {
 		
@@ -345,6 +425,8 @@ public class PanelPlanesServicios extends JPanel {
 		btnNuevoServicio.setForeground(Color.BLACK);
 		btnEliminar.setBackground(Color.WHITE);
 		btnEliminar.setForeground(Color.BLACK);
+		btnVerDetalle.setBackground(Color.WHITE);
+		btnVerDetalle.setForeground(Color.BLACK);
 		elegido.setBackground(Color.BLACK);
 		elegido.setForeground(Color.WHITE);
 	}
@@ -391,9 +473,16 @@ public class PanelPlanesServicios extends JPanel {
 		
 		modelo.setRowCount(0);
 		
+		int estado = cmbEstado.getSelectedIndex();
+		
 		for(Plan aux : Altice.getInstance().getMisPlanes())
 		{
-			if(!aux.isEstado())
+			if(estado == 1 && !aux.isEstado())
+			{
+				continue;
+			}
+			
+			if(estado == 2 && aux.isEstado())
 			{
 				continue;
 			}
@@ -410,7 +499,9 @@ public class PanelPlanesServicios extends JPanel {
 				servicios += servicio.getNombre();
 			}
 			
-			Object[] fila = {aux.getId(), aux.getNombre(), servicios, aux.getDescuento() + "%", aux.calcularPrecio()};
+			Object[] fila = {aux.getId(), aux.getNombre(), servicios, aux.getDescuento() + "%", aux.calcularPrecio(), 
+					aux.isEstado() ? "Activo" : "Inactivo"};
+			
 			
 			modelo.addRow(fila);
 		}
@@ -422,9 +513,16 @@ public class PanelPlanesServicios extends JPanel {
 		
 		modelo.setRowCount(0);
 		
+		int estado = cmbEstado.getSelectedIndex();
+		
 		for(Servicio aux : Altice.getInstance().getMisServicios())
 		{
-			if(!aux.isEstado())
+			if(estado == 1 && !aux.isEstado())
+			{
+				continue;
+			}
+			
+			if(estado == 2 && aux.isEstado())
 			{
 				continue;
 			}
@@ -448,7 +546,8 @@ public class PanelPlanesServicios extends JPanel {
 				tipo = "No encontrado";
 			}
 			
-			Object[] fila = {aux.getId(), tipo, aux.getNombre(), aux.getDescripcion(), aux.calcularPrecio()};
+			Object[] fila = {aux.getId(), tipo, aux.getNombre(), aux.getDescripcion(), aux.calcularPrecio(), 
+					aux.isEstado() ? "Activo" : "Inactivo"};
 			
 			modelo.addRow(fila);
 		}

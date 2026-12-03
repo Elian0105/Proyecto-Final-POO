@@ -35,11 +35,30 @@ public class RegPlan extends JDialog {
 	private JTextField txtNombre;
 	private JTextField txtDescuento;
 	private JTable table;
+	private JTextArea txtDescripcion;
+	private JLabel lblTitulo;
+	private JLabel lblSubtitulo;
+	private JLabel lblServicios;
+	private JButton btnRegistrar;
+	private JSpinner spinner;
+	private JButton cancelButton;
 
 	/**
 	 * Create the dialog.
 	 */
+	public RegPlan(Plan plan)
+	{
+		this();
+		
+		if(plan != null)
+		{
+			cargarDatos(plan);
+			modoConsulta();
+		}
+	}
+	
 	public RegPlan() {
+		
 		setModal(true);
 		setResizable(false);
 		setTitle("Altice - Administraci\u00F3n");
@@ -51,17 +70,17 @@ public class RegPlan extends JDialog {
 		getContentPane().add(contentPanel, BorderLayout.CENTER);
 		contentPanel.setLayout(null);
 		{
-			JLabel lblNewLabel = new JLabel("Registrar plan");
-			lblNewLabel.setFont(new Font("Arial", Font.BOLD, 24));
-			lblNewLabel.setBounds(30, 20, 350, 40);
-			contentPanel.add(lblNewLabel);
+			lblTitulo = new JLabel("Registrar plan");
+			lblTitulo.setFont(new Font("Arial", Font.BOLD, 24));
+			lblTitulo.setBounds(30, 20, 350, 40);
+			contentPanel.add(lblTitulo);
 		}
 		{
-			JLabel lblNewLabel_1 = new JLabel("Completa la informacion del plan.");
-			lblNewLabel_1.setForeground(Color.GRAY);
-			lblNewLabel_1.setFont(new Font("Arial", Font.PLAIN, 14));
-			lblNewLabel_1.setBounds(30, 60, 550, 25);
-			contentPanel.add(lblNewLabel_1);
+			lblSubtitulo = new JLabel("Completa la informacion del plan.");
+			lblSubtitulo.setForeground(Color.GRAY);
+			lblSubtitulo.setFont(new Font("Arial", Font.PLAIN, 14));
+			lblSubtitulo.setBounds(30, 60, 550, 25);
+			contentPanel.add(lblSubtitulo);
 		}
 		{
 			JSeparator separator = new JSeparator();
@@ -90,7 +109,7 @@ public class RegPlan extends JDialog {
 		scrollPane.setBounds(30, 230, 580, 75);
 		contentPanel.add(scrollPane);
 		
-		JTextArea txtDescripcion = new JTextArea();
+		txtDescripcion = new JTextArea();
 		txtDescripcion.setFont(new Font("Arial", Font.PLAIN, 15));
 		scrollPane.setViewportView(txtDescripcion);
 		
@@ -110,17 +129,17 @@ public class RegPlan extends JDialog {
 		lblNewLabel_5.setBounds(320, 320, 200, 25);
 		contentPanel.add(lblNewLabel_5);
 		
-		JSpinner spinner = new JSpinner();
+		spinner = new JSpinner();
 		spinner.setModel(new SpinnerNumberModel(12, 1, 120, 1));
 		spinner.setFont(new Font("Arial", Font.PLAIN, 15));
 		spinner.setBounds(320, 350, 290, 35);
 		contentPanel.add(spinner);
 		
-		JLabel lblNewLabel_6 = new JLabel("Servicios disponibles");
-		lblNewLabel_6.setForeground(Color.BLACK);
-		lblNewLabel_6.setFont(new Font("Arial", Font.BOLD, 15));
-		lblNewLabel_6.setBounds(30, 405, 300, 25);
-		contentPanel.add(lblNewLabel_6);
+		lblServicios = new JLabel("Servicios disponibles");
+		lblServicios.setForeground(Color.BLACK);
+		lblServicios.setFont(new Font("Arial", Font.BOLD, 15));
+		lblServicios.setBounds(30, 405, 300, 25);
+		contentPanel.add(lblServicios);
 		
 		JScrollPane scrollPane_1 = new JScrollPane();
 		scrollPane_1.setBounds(30, 440, 580, 150);
@@ -168,7 +187,7 @@ public class RegPlan extends JDialog {
 			buttonPane.setLayout(new FlowLayout(FlowLayout.RIGHT));
 			getContentPane().add(buttonPane, BorderLayout.SOUTH);
 			{
-				JButton btnRegistrar = new JButton("Registrar plan");
+				btnRegistrar = new JButton("Registrar plan");
 				btnRegistrar.addActionListener(new ActionListener() {
 					public void actionPerformed(ActionEvent e) {
 						
@@ -252,7 +271,7 @@ public class RegPlan extends JDialog {
 				getRootPane().setDefaultButton(btnRegistrar);
 			}
 			{
-				JButton cancelButton = new JButton("Cancelar");
+				cancelButton = new JButton("Cancelar");
 				cancelButton.addActionListener(new ActionListener() {
 					public void actionPerformed(ActionEvent e) {
 						dispose();
@@ -268,7 +287,49 @@ public class RegPlan extends JDialog {
 		
 		cargarServicios();
 	}
-	
+
+	private void modoConsulta() {
+		
+		lblTitulo.setText("Detalle del plan");
+		lblSubtitulo.setText("Connsulta la información del plan.");
+		lblServicios.setText("Servicios incluidos");
+		
+		txtNombre.setEditable(false);
+		txtDescripcion.setEditable(false);
+		txtDescuento.setEditable(false);
+		
+		spinner.setEnabled(false);
+		table.setEnabled(false);
+		
+		table.removeColumn(table.getColumnModel().getColumn(0));
+		
+		btnRegistrar.setEnabled(false);
+		btnRegistrar.setVisible(false);
+		
+		cancelButton.setText("Cerrar");
+		
+	}
+
+	private void cargarDatos(Plan plan) {
+		
+		txtNombre.setText(plan.getNombre());
+		txtDescripcion.setText(plan.getDescripcion());
+		txtDescuento.setText(String.valueOf(plan.getDescuento()));
+		spinner.setValue(plan.getDuracionMeses());
+		
+		DefaultTableModel modelo = (DefaultTableModel) table.getModel();
+		
+		modelo.setRowCount(0);
+		
+		for(Servicio aux : plan.getServicios())
+		{
+			Object[] fila = {true, aux.getId(), aux.getNombre(), aux.calcularPrecio()};
+			
+			modelo.addRow(fila);
+		}
+		
+	}
+
 	private void cargarServicios() {
 
 	    DefaultTableModel modelo = (DefaultTableModel) table.getModel();

@@ -30,6 +30,8 @@ import java.text.SimpleDateFormat;
 import java.util.Date;
 import java.awt.event.ActionEvent;
 import javax.swing.JTextField;
+import javax.swing.JComboBox;
+import javax.swing.DefaultComboBoxModel;
 
 public class PanelFacturas extends JPanel {
 	private JTable table;
@@ -40,6 +42,7 @@ public class PanelFacturas extends JPanel {
 	private JButton btnBuscar;
 	private JLabel lblPeriodo;
 	private JSeparator separator;
+	private JComboBox cmbEstado;
 	public PanelFacturas() {
 		setBackground(Color.WHITE);
 		setLayout(null);
@@ -152,6 +155,19 @@ public class PanelFacturas extends JPanel {
 		btnBuscar.setFont(new Font("Arial", Font.BOLD, 15));
 		btnBuscar.setBounds(845, 135, 125, 45);
 		add(btnBuscar);
+		
+		cmbEstado = new JComboBox();
+		cmbEstado.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				cargarFacturas();
+			}
+		});
+		cmbEstado.setModel(new DefaultComboBoxModel(new String[] {"Todas", "Pagadas", "Pendientes"}));
+		cmbEstado.setBackground(Color.WHITE);
+		cmbEstado.setFont(new Font("Arial", Font.PLAIN, 15));
+		cmbEstado.setBounds(720, 195, 250, 45);
+		cmbEstado.setFocusable(false);
+		add(cmbEstado);
 		mostrarPeriodo();
 		cargarFacturas();
 	}
@@ -168,8 +184,10 @@ public class PanelFacturas extends JPanel {
 		
 		lblPeriodo.setBounds(width - 330, 25, 300, 35);
 		separator.setBounds(30, 110, width - 60, 2);
+		
 		txtBuscar.setBounds(30, 135, width - 200, 45);
 		btnBuscar.setBounds(width - 155, 135, 125, 45);
+		cmbEstado.setBounds(width - 280, 195, 250, 45);
 		btnGenerarFacturas.setBounds(30, 195, 200, 45);
 		btnPagarFactura.setBounds(245, 195, 180, 45);
 		scrollPane.setBounds(30, 260, width - 60, height - 280);
@@ -236,8 +254,20 @@ public class PanelFacturas extends JPanel {
 		
 		String buscar = txtBuscar.getText().trim().toLowerCase();
 		
+		int estado = cmbEstado.getSelectedIndex();
+		
 		for(Factura aux : Altice.getInstance().getMisFacturas())
 		{
+			if(estado == 1 && !aux.isPagado())
+			{
+				continue;
+			}
+			
+			if(estado == 2 && aux.isPagado())
+			{
+				continue;
+			}
+			
 			if(aux.getId().toLowerCase().contains(buscar))
 			{
 				Object[] fila = {aux.getId(), aux.getContrato().getCliente().getNombre(), aux.getContrato().getPlan().getNombre(), aux.getTotal(),
