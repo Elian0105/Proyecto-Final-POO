@@ -130,7 +130,7 @@ public class PanelPagarFactura extends JPanel {
 		darEstiloTabla(table);
 		scrollPane.setViewportView(table);
 
-		btnPagar = new JButton("Pagar seleccionada");
+		btnPagar = new JButton("Pagar factura seleccionada");
 		btnPagar.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
 				pagarSeleccionada();

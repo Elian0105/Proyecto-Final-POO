@@ -90,7 +90,7 @@ public class PanelMisContratos extends JPanel {
 		txtBuscarContrato.setBackground(Color.WHITE);
 		txtBuscarContrato.setForeground(Color.BLACK);
 		txtBuscarContrato.setBorder(new LineBorder(Color.LIGHT_GRAY));
-		txtBuscarContrato.setToolTipText("Buscar por codigo o cliente");
+		txtBuscarContrato.setToolTipText("Buscar por código o cliente");
 		txtBuscarContrato.setFont(new Font("Arial", Font.PLAIN, 15));
 		txtBuscarContrato.setBounds(30, 155, 400, 35);
 		add(txtBuscarContrato);
@@ -221,7 +221,7 @@ public class PanelMisContratos extends JPanel {
 			return;
 		}
 		
-		int opcion = JOptionPane.showConfirmDialog(null, "Está seguro de cancelar el contrato " + contratoSeleccionado.getId() + "?", "Cancelar contrato", JOptionPane.YES_NO_OPTION);
+		int opcion = JOptionPane.showConfirmDialog(null, "¿Está seguro de cancelar el contrato " + contratoSeleccionado.getId() + "?", "Cancelar contrato", JOptionPane.YES_NO_OPTION);
 		
 		if(opcion == JOptionPane.YES_OPTION)
 		{
@@ -235,7 +235,7 @@ public class PanelMisContratos extends JPanel {
 			}
 			else
 			{
-				JOptionPane.showMessageDialog(null, "No se pudo cancelar el contrato", "Error", JOptionPane.ERROR_MESSAGE);
+				JOptionPane.showMessageDialog(null, "No se pudo cancelar el contrato.", "Error", JOptionPane.ERROR_MESSAGE);
 			}
 		}
 	}

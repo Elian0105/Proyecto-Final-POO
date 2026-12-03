@@ -23,6 +23,10 @@ import javax.swing.JCheckBox;
 import javax.swing.border.TitledBorder;
 
 import logico.Altice;
+import logico.Internet;
+import logico.Servicio;
+import logico.Telefonia;
+import logico.Television;
 
 import javax.swing.border.LineBorder;
 import java.awt.event.ActionListener;
@@ -38,15 +42,34 @@ public class RegServicio extends JDialog {
 	private JTextField txtPrecio;
 	private JTextField txtCantidadCanales;
 	private JTextField txtTipoConexionTV;
-	private JTextField textField;
+	private JTextField txtCanalesHD;
 	private JTextField txtMinutos;
 	private JTextField txtCantidadGB;
-	private JTextField textField_1;
+	private JTextField txtVigenciaDias;
 	private JPanel panel;
+	private JLabel lblTitulo;
+	private JButton btnCancelar;
+	private JButton btnRegistrarServicio;
+	private JCheckBox chkLLamadasIlimitadas;
+	private JTextArea txtDescripcion;
+	private JComboBox cmbTipoServicio;
+	private JLabel lblSubtitulo;
 
 	/**
 	 * Create the dialog.
 	 */
+	
+	public RegServicio(Servicio servicio)
+	{
+		this();
+		
+		if(servicio != null)
+		{
+			cargarDatos(servicio);
+			modoConsulta();
+		}
+	}
+
 	public RegServicio() {
 		setResizable(false);
 		setModal(true);
@@ -59,17 +82,17 @@ public class RegServicio extends JDialog {
 		getContentPane().add(contentPanel, BorderLayout.CENTER);
 		contentPanel.setLayout(null);
 		{
-			JLabel lblNewLabel = new JLabel("Registrar servicio");
-			lblNewLabel.setFont(new Font("Arial", Font.BOLD, 24));
-			lblNewLabel.setBounds(30, 20, 400, 40);
-			contentPanel.add(lblNewLabel);
+			lblTitulo = new JLabel("Registrar servicio");
+			lblTitulo.setFont(new Font("Arial", Font.BOLD, 24));
+			lblTitulo.setBounds(30, 20, 400, 40);
+			contentPanel.add(lblTitulo);
 		}
 		{
-			JLabel lblNewLabel_1 = new JLabel("Completa la informaci\u00F3n del servicio.");
-			lblNewLabel_1.setForeground(Color.GRAY);
-			lblNewLabel_1.setFont(new Font("Arial", Font.PLAIN, 14));
-			lblNewLabel_1.setBounds(30, 60, 550, 25);
-			contentPanel.add(lblNewLabel_1);
+			lblSubtitulo = new JLabel("Completa la informaci\u00F3n del servicio.");
+			lblSubtitulo.setForeground(Color.GRAY);
+			lblSubtitulo.setFont(new Font("Arial", Font.PLAIN, 14));
+			lblSubtitulo.setBounds(30, 60, 550, 25);
+			contentPanel.add(lblSubtitulo);
 		}
 		{
 			JSeparator separator = new JSeparator();
@@ -83,7 +106,7 @@ public class RegServicio extends JDialog {
 			contentPanel.add(lblNewLabel_2);
 		}
 		
-		JComboBox cmbTipoServicio = new JComboBox();
+		cmbTipoServicio = new JComboBox();
 		cmbTipoServicio.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
 				
@@ -144,7 +167,7 @@ public class RegServicio extends JDialog {
 		scrollPane.setBounds(30, 310, 580, 80);
 		contentPanel.add(scrollPane);
 		
-		JTextArea txtDescripcion = new JTextArea();
+		txtDescripcion = new JTextArea();
 		txtDescripcion.setFont(new Font("Arial", Font.PLAIN, 15));
 		scrollPane.setViewportView(txtDescripcion);
 		
@@ -190,11 +213,11 @@ public class RegServicio extends JDialog {
 		lblNewLabel_12.setBounds(10, 110, 250, 25);
 		panelTelevision.add(lblNewLabel_12);
 		
-		textField = new JTextField();
-		textField.setFont(new Font("Arial", Font.PLAIN, 15));
-		textField.setBounds(10, 140, 260, 35);
-		panelTelevision.add(textField);
-		textField.setColumns(10);
+		txtCanalesHD = new JTextField();
+		txtCanalesHD.setFont(new Font("Arial", Font.PLAIN, 15));
+		txtCanalesHD.setBounds(10, 140, 260, 35);
+		panelTelevision.add(txtCanalesHD);
+		txtCanalesHD.setColumns(10);
 		
 		JPanel panelTelefonia = new JPanel();
 		panelTelefonia.setBackground(Color.WHITE);
@@ -217,7 +240,7 @@ public class RegServicio extends JDialog {
 		lblNewLabel_14.setBounds(300, 15, 260, 25);
 		panelTelefonia.add(lblNewLabel_14);
 		
-		JCheckBox chkLLamadasIlimitadas = new JCheckBox("S\u00ED");
+		chkLLamadasIlimitadas = new JCheckBox("S\u00ED");
 		chkLLamadasIlimitadas.setFont(new Font("Arial", Font.PLAIN, 15));
 		chkLLamadasIlimitadas.setBackground(Color.WHITE);
 		chkLLamadasIlimitadas.setBounds(300, 45, 260, 35);
@@ -239,11 +262,11 @@ public class RegServicio extends JDialog {
 		lblNewLabel_16.setBounds(300, 110, 260, 25);
 		panelTelefonia.add(lblNewLabel_16);
 		
-		textField_1 = new JTextField();
-		textField_1.setFont(new Font("Arial", Font.PLAIN, 15));
-		textField_1.setBounds(300, 140, 260, 35);
-		panelTelefonia.add(textField_1);
-		textField_1.setColumns(10);
+		txtVigenciaDias = new JTextField();
+		txtVigenciaDias.setFont(new Font("Arial", Font.PLAIN, 15));
+		txtVigenciaDias.setBounds(300, 140, 260, 35);
+		panelTelefonia.add(txtVigenciaDias);
+		txtVigenciaDias.setColumns(10);
 		
 		JPanel panelInternet = new JPanel();
 		panelInternet.setBackground(Color.WHITE);
@@ -316,7 +339,7 @@ public class RegServicio extends JDialog {
 			buttonPane.setLayout(new FlowLayout(FlowLayout.RIGHT));
 			getContentPane().add(buttonPane, BorderLayout.SOUTH);
 			{
-				JButton btnRegistrarServicio = new JButton("Registrar servicio");
+				btnRegistrarServicio = new JButton("Registrar servicio");
 				btnRegistrarServicio.addActionListener(new ActionListener() {
 					public void actionPerformed(ActionEvent e) {
 						
@@ -328,7 +351,7 @@ public class RegServicio extends JDialog {
 						
 						if(txtNombre.getText().trim().isEmpty() || txtDescripcion.getText().trim().isEmpty() || txtPrecio.getText().trim().isEmpty())
 						{
-							JOptionPane.showMessageDialog(null, "Debe de completar todos los campos.");
+							JOptionPane.showMessageDialog(null, "Debe completar todos los campos.");
 							return;
 						}
 						
@@ -383,7 +406,7 @@ public class RegServicio extends JDialog {
 
 						case 2:
 
-						    if (txtCantidadCanales.getText().trim().isEmpty() || txtTipoConexionTV.getText().trim().isEmpty() || textField.getText().trim().isEmpty())
+						    if (txtCantidadCanales.getText().trim().isEmpty() || txtTipoConexionTV.getText().trim().isEmpty() || txtCanalesHD.getText().trim().isEmpty())
 						    {
 
 						        JOptionPane.showMessageDialog(null, "Complete todos los campos de Televisión.");
@@ -395,7 +418,7 @@ public class RegServicio extends JDialog {
 
 						        String tipoConexion = txtTipoConexionTV.getText().trim();
 
-						        int canalesHD = Integer.parseInt(textField.getText().trim());
+						        int canalesHD = Integer.parseInt(txtCanalesHD.getText().trim());
 
 						        registrado = Altice.getInstance().registrarServicioTelevision(nombre, descripcion, precio, cantidadCanales, tipoConexion, canalesHD);
 
@@ -409,7 +432,7 @@ public class RegServicio extends JDialog {
 
 						case 3:
 
-						    if (txtMinutos.getText().trim().isEmpty() || txtCantidadGB.getText().trim().isEmpty() || textField_1.getText().trim().isEmpty())
+						    if (txtMinutos.getText().trim().isEmpty() || txtCantidadGB.getText().trim().isEmpty() || txtVigenciaDias.getText().trim().isEmpty())
 						    {
 						        JOptionPane.showMessageDialog(null, "Complete todos los campos de Telefonía.");
 						        return;
@@ -422,7 +445,7 @@ public class RegServicio extends JDialog {
 
 						        int cantidadGB = Integer.parseInt(txtCantidadGB.getText().trim());
 
-						        int vigenciaDias = Integer.parseInt(textField_1.getText().trim());
+						        int vigenciaDias = Integer.parseInt(txtVigenciaDias.getText().trim());
 
 						        registrado = Altice.getInstance().registrarServicioTelefonia(nombre, descripcion, precio, minutos, llamadasIlimitadas, cantidadGB, vigenciaDias);
 
@@ -454,7 +477,7 @@ public class RegServicio extends JDialog {
 				getRootPane().setDefaultButton(btnRegistrarServicio);
 			}
 			{
-				JButton btnCancelar = new JButton("Cancelar");
+				btnCancelar = new JButton("Cancelar");
 				btnCancelar.addActionListener(new ActionListener() {
 					public void actionPerformed(ActionEvent e) {
 						dispose();
@@ -467,5 +490,67 @@ public class RegServicio extends JDialog {
 				buttonPane.add(btnCancelar);
 			}
 		}
+	}
+	
+	private void cargarDatos(Servicio servicio)
+	{
+		txtNombre.setText(servicio.getNombre());
+		txtDescripcion.setText(servicio.getDescripcion());
+		txtPrecio.setText(String.valueOf(servicio.getPrecio()));
+		
+		if(servicio instanceof Internet)
+		{
+			Internet aux = (Internet) servicio;
+			
+			cmbTipoServicio.setSelectedIndex(1);
+			
+			txtTipoInternet.setText(aux.getTipo());
+			txtVelocidadSubida.setText(String.valueOf(aux.getVelocidadSubida()));
+			txtVelocidadBajada.setText(String.valueOf(aux.getVelocidadBajada()));
+		}
+		else if(servicio instanceof Television)
+		{
+			Television aux = (Television) servicio;
+			
+			cmbTipoServicio.setSelectedIndex(2);
+			
+			txtCantidadCanales.setText(String.valueOf(aux.getCantCanales()));
+			txtTipoConexionTV.setText(aux.getTipoConexion());
+			txtCanalesHD.setText(String.valueOf(aux.getCanalesHD()));
+		}
+		else if(servicio instanceof Telefonia)
+		{
+			Telefonia aux = (Telefonia) servicio;
+			
+			cmbTipoServicio.setSelectedIndex(3);
+			
+			txtMinutos.setText(String.valueOf(aux.getMinutos()));
+			chkLLamadasIlimitadas.setSelected(aux.isLlamadasIlimitadas());
+			txtCantidadGB.setText(String.valueOf(aux.getCantidadGB()));
+			txtVigenciaDias.setText(String.valueOf(aux.getVigenciaDias()));
+		}
+	}
+	
+	private void modoConsulta()
+	{
+		lblTitulo.setText("Detalle del servicio");
+		lblSubtitulo.setText("Consulta la información del servicio.");
+		
+		cmbTipoServicio.setEnabled(false);
+		
+		txtNombre.setEditable(false);
+		txtDescripcion.setEditable(false);
+		txtPrecio.setEditable(false);
+		
+		txtTipoInternet.setEditable(false);
+		txtVelocidadSubida.setEditable(false);
+		txtVelocidadBajada.setEditable(false);
+		
+		txtCantidadCanales.setEditable(false);
+		txtTipoConexionTV.setEditable(false);
+		txtVigenciaDias.setEditable(false);
+		
+		btnRegistrarServicio.setEnabled(false);
+		btnRegistrarServicio.setVisible(false);
 	}
 }

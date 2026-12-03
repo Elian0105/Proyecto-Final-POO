@@ -76,7 +76,7 @@ public class RegPlan extends JDialog {
 			contentPanel.add(lblTitulo);
 		}
 		{
-			lblSubtitulo = new JLabel("Completa la informacion del plan.");
+			lblSubtitulo = new JLabel("Completa la información del plan.");
 			lblSubtitulo.setForeground(Color.GRAY);
 			lblSubtitulo.setFont(new Font("Arial", Font.PLAIN, 14));
 			lblSubtitulo.setBounds(30, 60, 550, 25);
@@ -291,7 +291,7 @@ public class RegPlan extends JDialog {
 	private void modoConsulta() {
 		
 		lblTitulo.setText("Detalle del plan");
-		lblSubtitulo.setText("Connsulta la información del plan.");
+		lblSubtitulo.setText("Consulta la información del plan.");
 		lblServicios.setText("Servicios incluidos");
 		
 		txtNombre.setEditable(false);

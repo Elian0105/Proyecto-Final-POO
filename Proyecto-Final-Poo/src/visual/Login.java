@@ -60,7 +60,7 @@ public class Login extends JFrame {
 			Altice.setGeneradorFacturas(entrada.readInt());
 			entrada.close();
 		} catch (FileNotFoundException e) {
-			Administrativo admin = new Administrativo("000-0000000-0", "Administrador", "(809) 000-0000", "admin@altice.com", "Santiago", new Date(), Altice.generarCodigo("E-", Altice.getGeneradorEmpleado()), "Admin", "Admin", 50000, "Administrador", "Santiago Centro", new Date(), "Administracion", 0);
+			Administrativo admin = new Administrativo("000-0000000-0", "Administrador", "(809) 000-0000", "admin@altice.com", "Santiago", new Date(), Altice.generarCodigo("E-", Altice.getGeneradorEmpleado()), "Admin", "Admin", 50000, "Administrador", "Santiago Centro", new Date(), "Administración", 0);
 			Altice.getInstance().registrarEmpleado(admin);
 			guardarDatos();
 		} catch (IOException | ClassNotFoundException e) {
@@ -132,7 +132,7 @@ public class Login extends JFrame {
 				String contrasena = new String(txtContrasena.getPassword());
 				Empleado emp = Altice.getInstance().login(usuario, contrasena);
 				if(emp == null) {
-					JOptionPane.showMessageDialog(null, "Usuario o contrase\u00F1a incorrectos", "Error", JOptionPane.ERROR_MESSAGE);
+					JOptionPane.showMessageDialog(null, "Usuario o contrase\u00F1a incorrectos.", "Error", JOptionPane.ERROR_MESSAGE);
 				}
 				else {
 					if(emp instanceof Administrativo) {

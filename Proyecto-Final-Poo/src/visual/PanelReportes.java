@@ -170,7 +170,7 @@ public class PanelReportes extends JPanel {
 			datos.setValue(cantidad, "Facturación", aux);
 		}
 		
-		JFreeChart grafico = ChartFactory.createBarChart("Facturación por sucursal", "Sucursal", "Facturacion (RD$)", datos, PlotOrientation.VERTICAL, false, true, false);
+		JFreeChart grafico = ChartFactory.createBarChart("Facturación por sucursal", "Sucursal", "Facturación (RD$)", datos, PlotOrientation.VERTICAL, false, true, false);
 		
 		graficoSucursal = new ChartPanel(grafico);
 		graficoSucursal.setBounds(480, 10, 450, 230);
@@ -213,7 +213,7 @@ public class PanelReportes extends JPanel {
 			datos.setValue(cantidad, "Facturación", periodo);
 		}
 		
-		JFreeChart grafico = ChartFactory.createLineChart("Facturación por periodo", "Periodo", "Facturacion (RD$)", datos, PlotOrientation.VERTICAL, false, true, false);
+		JFreeChart grafico = ChartFactory.createLineChart("Facturación por periodo", "Periodo", "Facturación (RD$)", datos, PlotOrientation.VERTICAL, false, true, false);
 		
 		CategoryPlot plot = grafico.getCategoryPlot();
 		

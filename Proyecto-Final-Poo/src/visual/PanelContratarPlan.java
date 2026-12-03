@@ -475,7 +475,7 @@ public class PanelContratarPlan extends JPanel {
 		
 		Comercial comercial = (Comercial) Altice.getLoginUser();
 		
-		int opcion = JOptionPane.showConfirmDialog(null, "Desea contratar el plan " + plan.getNombre() + " para" + clienteSeleccionado.getNombre() + "?", "Contratar plan", JOptionPane.YES_NO_OPTION);
+		int opcion = JOptionPane.showConfirmDialog(null, "¿Desea contratar el plan " + plan.getNombre() + " para " + clienteSeleccionado.getNombre() + "?", "Contratar plan", JOptionPane.YES_NO_OPTION);
 		
 		if(opcion == JOptionPane.YES_NO_OPTION)
 		{

@@ -243,7 +243,7 @@ public class PanelPlanesServicios extends JPanel {
 		cmbEstado.setModel(new DefaultComboBoxModel(new String[] {"Todos", "Activos", "Inactivos"}));
 		cmbEstado.setBackground(Color.WHITE);
 		cmbEstado.setFont(new Font("Arial", Font.PLAIN, 15));
-		cmbEstado.setBounds(720, 110, 250, 40);
+		cmbEstado.setBounds(720, 180, 250, 45);
 		cmbEstado.setFocusable(false);
 		add(cmbEstado);
 		
@@ -281,7 +281,7 @@ public class PanelPlanesServicios extends JPanel {
 		
 		if(cmbEstado != null)
 		{
-			cmbEstado.setBounds(width - 280, 110, 250, 40);
+			cmbEstado.setBounds(width - 280, 180, 250, 45);
 		}
 	}
 	
@@ -293,9 +293,33 @@ public class PanelPlanesServicios extends JPanel {
 		}
 		else
 		{
-			
+			verDetalleServicio();
 		}
 	}
+
+	private void verDetalleServicio() {
+		
+		int fila = tableServicios.getSelectedRow();
+		
+		if(fila == -1)
+		{
+			JOptionPane.showMessageDialog(null, "Debe seleccionar un servicio.");
+			return;
+		}
+		
+		String codigo = (String) tableServicios.getValueAt(fila, 0);
+		
+		Servicio servicio = Altice.getInstance().buscarServicio(codigo);
+		
+		if(servicio != null)
+		{
+			RegServicio ventana = new RegServicio(servicio);
+			ventana.setModal(true);
+			ventana.setVisible(true);
+		}
+		
+	}
+
 
 	private void verDetallePlan() {
 		
@@ -406,7 +430,7 @@ public class PanelPlanesServicios extends JPanel {
 			
 			if(confirmacion)
 			{
-				JOptionPane.showMessageDialog(null, "plan eliminado correctamente.");
+				JOptionPane.showMessageDialog(null, "Plan eliminado correctamente.");
 				cargarPlanes();
 			}
 			else
